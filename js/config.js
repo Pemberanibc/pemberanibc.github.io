@@ -47,10 +47,11 @@ export const POTS = {
     { name: 'Soul', titles: [[2, '2.0']] },
     { name: 'Herman', titles: [[2, '1.0']] },
     { name: 'Syahir', titles: [[2, '1.0']] },
+    { name: 'Awie', titles: [[3, '1.0']] },
   ],
   B: [
     'Fareez', 'Azlan', 'Nizam', 'Fauzie Gigi', 'Abdel', 'Nataman', 'Pok', 'Charlie',
-    'Syaqir', 'Abg Mie', 'Poknik', 'Adian', 'Abg Fizan', 'Satbeer', 'Samad', 'Rosli',
+    'Syaqir', 'Abg Mie', 'Poknik', 'Raub', 'Abg Fizan', 'Samad', 'Rosli',
   ].map(name => ({ name, titles: [] })),
 };
 export const ROSTER = [...POTS.A, ...POTS.B].map(p => p.name);
@@ -75,11 +76,11 @@ export const GROUPS = [
   {
     id: 'G2', name: 'Group B', court: 2,
     pairs: [
-      { id: 'g2p1', name: 'Nizam & Satbeer', players: ['Nizam', 'Satbeer'] },
+      { id: 'g2p1', name: 'Nizam & Awie', players: ['Nizam', 'Awie'] },
       { id: 'g2p2', name: 'Daus & Abg Fizan', players: ['Daus', 'Abg Fizan'] },
       { id: 'g2p3', name: 'Syahir & Samad', players: ['Syahir', 'Samad'] },
       { id: 'g2p4', name: 'Rasheed & Abdel', players: ['Rasheed', 'Abdel'] },
-      { id: 'g2p5', name: 'Adian & Pok', players: ['Adian', 'Pok'] },
+      { id: 'g2p5', name: 'Raub & Pok', players: ['Raub', 'Pok'] },
       { id: 'g2p6', name: 'Herman & Poknik', players: ['Herman', 'Poknik'] },
     ],
   },
