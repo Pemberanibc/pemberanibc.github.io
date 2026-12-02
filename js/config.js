@@ -28,11 +28,11 @@ export const DB_ROOT = 'pt3';
 export const sitePath = p => new URL('../' + p, import.meta.url).href;
 
 export const RULES = {
-  // Group stage: one game to 21 (captain: "21 points best of 1").
+  // Group stage: one game to 21, no deuce (first to 21 wins).
   group: { bestOf: 1, target: 21, deuce: false, cap: 21 },
-  // Knockout: best of three games to 15 (captain: "15 points best of 3").
-  // Assumed: win by 2, capped at 21 (at 20–20 the next point wins). Confirm with the captain.
-  knockout: { bestOf: 3, target: 15, deuce: true, cap: 21 },
+  // Knockout: best of three games to 15. Games 1 and 2 have no deuce (first to 15 wins).
+  // Game 3 (the decider) has deuce, capped at 18: win by 2, and at 17–17 the next point wins.
+  knockout: { bestOf: 3, target: 15, deuce: false, cap: 15, decider: { deuce: true, cap: 18 } },
 };
 
 // The 24 players, split into the two pots used to draw the pairs.

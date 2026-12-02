@@ -3,6 +3,8 @@
 import { RULES, GROUPS, FIXTURES, FIXTURE_BY_ID, PAIR_BY_ID, QUALIFIERS_PER_GROUP, TOURNAMENT } from './config.js';
 
 export const rulesFor = fx => (fx.stage === 'group' ? RULES.group : RULES.knockout);
+// Rules for one game of a match (0-based): the deciding game may score differently.
+export const gameRules = (r, i) => (r.decider && i === r.bestOf - 1 ? { ...r, ...r.decider } : r);
 const other = s => (s === 'a' ? 'b' : 'a');
 
 export function gameWinner(a, b, r) {
@@ -19,11 +21,11 @@ export function evalMatch(rec, r) {
   const need = Math.ceil(r.bestOf / 2);
   const won = { a: 0, b: 0 };
   let firstServer = rec?.serve || 'a';
-  const games = seqs.map(seq => {
+  const games = seqs.map((seq, i) => {
     seq = seq || '';
     let a = 0, b = 0;
     for (const c of seq) c === 'a' ? a++ : b++;
-    const winner = gameWinner(a, b, r);
+    const winner = gameWinner(a, b, gameRules(r, i));
     if (winner) won[winner]++;
     const g = { a, b, seq, winner, firstServer };
     if (winner) firstServer = winner;
@@ -37,7 +39,7 @@ export function evalMatch(rec, r) {
   const flag = side => {
     if (winner || cur.winner) return null;
     const next = { a: cur.a, b: cur.b }; next[side]++;
-    if (gameWinner(next.a, next.b, r) !== side) return null;
+    if (gameWinner(next.a, next.b, gameRules(r, games.length - 1)) !== side) return null;
     return won[side] + 1 >= need ? 'Match point' : 'Game point';
   };
   const last = cur.seq[cur.seq.length - 1];
