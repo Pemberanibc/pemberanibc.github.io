@@ -57,7 +57,7 @@ const BM = {
   'fm.s3': 'Tinggal empat pasangan. Yang kalah berebut tempat ketiga.',
   'fm.s4': 'Satu perlawanan untuk mahkota, serta perlawanan tempat ketiga.',
   'fm.s5': 'Wang tunai, trofi, dan nama anda di sebelah 1.0 dan 2.0.',
-  'fm.r21': '1 set · 21 mata', 'fm.r15': 'Terbaik 3 set · 15 mata',
+  'fm.r21': '1 set · 21 mata · tiada deuce', 'fm.r15': '3 set · 15 mata · set 3 deuce had 18',
   'fm.c4': 'Gelanggang C4', 'fm.c5': 'Gelanggang C5', 'g.a': 'Kumpulan A', 'g.b': 'Kumpulan B',
   'fm.gp': 'Enam pasangan, lima belas perlawanan, satu gelanggang. Empat teratas mara.',
 
