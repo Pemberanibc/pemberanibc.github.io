@@ -211,6 +211,7 @@ section { position: relative; }
 .hero-tag { max-width: 460px; }
 .hero-bar .k { display: block; font-size: 11px; font-weight: 800; letter-spacing: .2em; color: var(--y); text-transform: uppercase; margin-bottom: 6px; }
 .hero-bar .v { font-family: var(--display); font-size: clamp(20px, 2vw, 30px); line-height: 1; text-transform: uppercase; }
+.hero-bar .sub { display: block; margin-top: 6px; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--silver); text-transform: uppercase; }
 .hero-bar .btn-row { align-self: center; padding: 16px 0; }
 .countdown { display: flex; gap: 14px; }
 .countdown span { display: grid; text-align: left; }
@@ -505,6 +506,10 @@ dialog.profile::backdrop { background: rgba(0,0,0,.8); }
 .goody { margin-top: 2px; background: var(--y); color: var(--black); display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(20px, 3vw, 34px); flex-wrap: wrap; }
 .goody h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4vw, 62px); line-height: .95; text-transform: uppercase; }
 .goody p { margin: 0; font-weight: 700; font-size: 14px; max-width: 34ch; }
+.goody.draw { background: var(--char); color: var(--white); box-shadow: inset 0 0 0 1px var(--y); }
+.goody.draw p { color: var(--silver); }
+.podium .top .amt { margin: 2px 0 2px; font-family: var(--display); font-size: clamp(30px, 4.4vw, 68px); line-height: 1; color: var(--white); }
+.podium .first .top .amt { color: var(--y); }
 
 /* ── GALLERY ───────────────────────────────────────────── */
 .gallery { background: var(--black); overflow: hidden; }

@@ -30,7 +30,7 @@ const BM = {
   'q.live': 'Skor langsung', 'q.table': 'Kedudukan',
   'tb.live': 'Langsung', 'tb.fx': 'Jadual', 'tb.table': 'Kedudukan', 'tb.bracket': 'Carta', 'tb.players': 'Pemain',
   'tb.courts': 'Gelanggang', 'tb.pairs': 'Pasangan',
-  'k.date': 'Tarikh', 'k.time': 'Masa', 'k.venue': 'Lokasi', 'k.countdown': 'Kiraan detik', 'v.date': 'Sab 05.12.26',
+  'k.date': 'Tarikh', 'k.time': 'Masa', 'k.venue': 'Lokasi', 'k.countdown': 'Kiraan detik', 'v.date': 'Sab 05.12.26', 'v.checkin': 'Berkumpul 9:30 pagi',
 
   'st.k1': 'Kenyataan', 'st.1a': 'Ini bukan', 'st.1b': 'sekadar <span class="y">permainan.</span>',
   'st.k2': 'Keberanian', 'st.2a': 'Ini tentang', 'st.2b': 'keberanian', 'st.2c': 'untuk bersaing.',
@@ -78,9 +78,11 @@ const BM = {
 
   'pz.k': 'Ganjaran', 'pz.h1': 'Berjuang untuk', 'pz.h2': 'sesuatu.',
   'pz.ru': 'Naib johan', 'pz.th': 'Tempat ketiga', 'pz.1': 'Tempat pertama', 'pz.2': 'Tempat kedua', 'pz.3': 'Tempat ketiga',
-  'pz.cash': '<b>Wang tunai</b> · jumlah akan diumumkan',
+  'pz.e1': 'RM60 seorang', 'pz.e2': 'RM40 seorang', 'pz.e3': 'RM25 seorang',
   'pz.gh': 'Setiap penyertaan<br>dapat goody bag.',
-  'pz.gp': 'Bernilai sehingga RM15 setiap penyertaan. Jumlah hadiah akan diumumkan kemudian.',
+  'pz.gp': 'Bernilai sehingga RM15 setiap penyertaan.',
+  'pz.dh': 'Cabutan bertuah.<br><span class="y">5 pemenang bertuah.</span>',
+  'pz.dp': 'Semua 24 pemain masuk dalam kotak. Cabutan dibuat pada hari kejohanan.',
 
   'gl.k': 'Detik', 'gl.hint': 'Leret atau guna anak panah', 'gl.h1': 'Kisah', 'gl.h2': 'setakat ini.',
   'fn.1': 'Bermain dengan berani.', 'fn.2': 'Menang dengan bangga.',
