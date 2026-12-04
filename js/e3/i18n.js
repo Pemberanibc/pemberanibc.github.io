@@ -78,7 +78,6 @@ const BM = {
 
   'pz.k': 'Ganjaran', 'pz.h1': 'Berjuang untuk', 'pz.h2': 'sesuatu.',
   'pz.ru': 'Naib johan', 'pz.th': 'Tempat ketiga', 'pz.1': 'Tempat pertama', 'pz.2': 'Tempat kedua', 'pz.3': 'Tempat ketiga',
-  'pz.e1': 'RM60 seorang', 'pz.e2': 'RM40 seorang', 'pz.e3': 'RM25 seorang',
   'pz.gh': 'Setiap penyertaan<br>dapat goody bag.',
   'pz.gp': 'Bernilai sehingga RM15 setiap penyertaan.',
   'pz.dh': 'Cabutan bertuah.<br><span class="y">5 pemenang bertuah.</span>',
