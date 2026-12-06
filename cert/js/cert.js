@@ -20,7 +20,8 @@ const KINDS = {
 };
 
 // Positions on the 3508 × 2480 background (A4 landscape at 300 dpi), matching tools/cert/template.html.
-const NAME = { cx: 1754, cy: 1262, maxWidth: 2150, size: 250, minSize: 120 };
+// The name must fit between the "presented to" line and the gold rule (top..bottom), whatever its letters.
+const NAME = { cx: 1754, top: 1140, bottom: 1385, maxWidth: 2150, size: 240, minSize: 120 };
 const PAIR = { x: 330, y: 2116, maxWidth: 700, size: 48 };
 
 const $ = s => document.querySelector(s);
@@ -100,26 +101,31 @@ async function paint(seq) {
 
   const name = tidyName($('#name').value);
   if (!name) return;
-  let size = NAME.size;
-  ctx.font = `${size}px "Great Vibes"`;
-  while (ctx.measureText(name).width > NAME.maxWidth && size > NAME.minSize) {
-    size -= 4;
+  let size = NAME.size, m;
+  const room = NAME.bottom - NAME.top;
+  for (;;) {
     ctx.font = `${size}px "Great Vibes"`;
+    m = ctx.measureText(name);
+    const tall = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+    if ((m.width <= NAME.maxWidth && tall <= room) || size <= NAME.minSize) break;
+    size -= 4;
   }
+  // Centre the actual ink (capitals, swashes, descenders) in the space.
+  const y = (NAME.top + NAME.bottom) / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
   ctx.save();
   ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  ctx.textBaseline = 'alphabetic';
   const fit = size <= NAME.minSize ? NAME.maxWidth : undefined;
   // Soft glow behind the lettering, then a bright gold gradient on top.
   ctx.shadowColor = 'rgba(255, 190, 40, .35)';
   ctx.shadowBlur = 40;
-  const grad = ctx.createLinearGradient(0, NAME.cy - size * 0.55, 0, NAME.cy + size * 0.45);
+  const grad = ctx.createLinearGradient(0, y - m.actualBoundingBoxAscent, 0, y + m.actualBoundingBoxDescent);
   grad.addColorStop(0, '#FFF1B8');
   grad.addColorStop(0.35, '#FFD55A');
   grad.addColorStop(0.7, '#F0B21A');
   grad.addColorStop(1, '#B07A08');
   ctx.fillStyle = grad;
-  ctx.fillText(name, NAME.cx, NAME.cy, fit);
+  ctx.fillText(name, NAME.cx, y, fit);
   ctx.restore();
 }
 
