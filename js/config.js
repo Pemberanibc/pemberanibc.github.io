@@ -33,6 +33,7 @@ export const ORGANISERS = [
   { id: 'org-herman', name: 'Herman', role: 'Organising Committee', kind: 'organiser' },
   { id: 'org-nizam', name: 'Nizam', role: 'Organising Committee', kind: 'organiser' },
   { id: 'org-abgmie', name: 'Abg Mie', role: 'Organising Committee', kind: 'organiser' },
+  { id: 'org-salini', name: 'Salini', role: 'Organising Committee', kind: 'organiser' },
   { id: 'org-taufik', name: 'Taufik', role: 'Head Judge', kind: 'head-judge' },
 ];
 
