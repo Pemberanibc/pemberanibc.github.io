@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Edition 3.0 certificate background, A4 landscape at 300 dpi (3508 × 2480).
-     Rendered once per kind by build.cjs: template.html?kind=participation|champions|runners-up|third.
+     Rendered once per kind by build.cjs: template.html?kind=participation|champions|runners-up|third|organiser|head-judge.
      The name, pair and certificate number are left blank: cert/js/cert.js draws them in the browser. -->
 <html><head><meta charset="utf-8">
 <style>
@@ -46,6 +46,8 @@ const K = {
   champions: { metal: 'gold', of: 'OF ACHIEVEMENT', seal: ['1ST', 'CHAMPIONS'], lead: 'in recognition of winning the title of <em>CHAMPIONS</em> in the', ribbon: true },
   'runners-up': { metal: 'silver', of: 'OF ACHIEVEMENT', seal: ['2ND', 'RUNNERS-UP'], lead: 'in recognition of finishing as <em>RUNNERS-UP</em> in the', ribbon: true },
   third: { metal: 'bronze', of: 'OF ACHIEVEMENT', seal: ['3RD', 'THIRD PLACE'], lead: 'in recognition of finishing in <em>THIRD PLACE</em> in the', ribbon: true },
+  organiser: { metal: 'gold', of: 'OF APPRECIATION', seal: ['3.0', 'ORGANISER'], lead: 'in appreciation of your service on the <em>ORGANISING COMMITTEE</em> of the', ribbon: true, label: 'ROLE' },
+  'head-judge': { metal: 'gold', of: 'OF APPRECIATION', seal: ['3.0', 'HEAD JUDGE'], lead: 'in appreciation of your service as <em>HEAD JUDGE</em> of the', ribbon: true, label: 'ROLE' },
 }[kind];
 const M = METAL[K.metal], W = 3508, H = 2480, CX = W / 2;
 const c = document.getElementById('c');
@@ -126,7 +128,7 @@ s += `
 <div class="abs" style="left:330px;top:1790px">
   <div class="lab">DATE</div><div class="val">05 DECEMBER 2026</div>
   <div class="lab" style="margin-top:44px">VENUE</div><div class="val">ANDALAS SPORTS COMPLEX</div>
-  <div class="lab" style="margin-top:44px">PAIR</div>
+  <div class="lab" style="margin-top:44px">${K.label || 'PAIR'}</div>
 </div>
 <div class="abs sig" style="left:${CX - 700}px;width:1400px;top:1770px">
   <div class="m">“MALAYSIA MADANI”</div><div class="m" style="margin-top:4px">“BERKHIDMAT UNTUK NEGARA”</div>

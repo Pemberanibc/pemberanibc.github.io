@@ -1,5 +1,5 @@
 import { openStore } from './store.js';
-import { GROUPS, FIXTURES } from './config.js';
+import { GROUPS, FIXTURES, ORGANISERS } from './config.js';
 import {
   evalMatch, rulesFor, addPoint, undoPoint, resolveFixtures, courtNow, statusOf, pairName,
 } from './logic.js';
@@ -289,7 +289,7 @@ let certEntries = [];
 $('#certCsv').onclick = () => {
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const rows = [['Time', 'Name', 'Pair', 'Certificate', 'Format'], ...certEntries.map(e =>
-    [e.at ? new Date(e.at).toLocaleString('en-GB') : '', e.name, pairName(e.pair) || e.pair, e.kind, e.format])];
+    [e.at ? new Date(e.at).toLocaleString('en-GB') : '', e.name, ORGANISERS.find(o => o.id === e.pair)?.role || pairName(e.pair) || e.pair, e.kind, e.format])];
   const url = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' }));
   Object.assign(document.createElement('a'), { href: url, download: 'pemberani-3.0-certificates.csv' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
@@ -312,19 +312,22 @@ function renderCertLog(log) {
   }
   const list = Object.values(people);
   const fmtTime = t => t ? new Date(t).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
-  const byPair = GROUPS.flatMap(g => g.pairs).map(pair => {
+  const rows = [...GROUPS.flatMap(g => g.pairs), ...ORGANISERS.map(o => ({ id: o.id, name: `${o.name} · ${o.role}` }))];
+  const byPair = rows.map((pair, i) => {
     const names = list.filter(p => p.pair === pair.id).sort((a, b) => a.at - b.at);
     const kind = names[0]?.kind;
-    return `<div class="cl-pair"><b>${esc(pair.name)}</b>${kind && kind !== 'participation' ? `<span class="cl-kind">${esc(kind)}</span>` : ''}
+    return `${i === rows.length - ORGANISERS.length ? '<h4 style="margin-top:14px">Organisers</h4>' : ''}<div class="cl-pair"><b>${esc(pair.name)}</b>${kind && kind !== 'participation' ? `<span class="cl-kind">${esc(kind)}</span>` : ''}
       ${names.length
         ? names.map(p => `<div class="cl-name"><span>${esc(p.name)}</span><span>${esc([...p.formats].join(' · '))} · ${esc(fmtTime(p.at))}</span></div>`).join('')
         : '<div class="cl-name none">No one yet</div>'}</div>`;
   }).join('');
-  const pairsDone = new Set(list.map(p => p.pair)).size;
+  const pairsDone = new Set(list.map(p => p.pair).filter(id => !id.startsWith('org-'))).size;
+  const orgsDone = new Set(list.map(p => p.pair).filter(id => id.startsWith('org-'))).size;
   box.innerHTML = `<div class="cl-sum">
       <div><b>${list.length}</b>people</div>
       <div><b>${entries.length}</b>downloads</div>
       <div><b>${pairsDone}/12</b>pairs</div>
+      <div><b>${orgsDone}/${ORGANISERS.length}</b>organisers</div>
     </div>${byPair}`;
 }
 
