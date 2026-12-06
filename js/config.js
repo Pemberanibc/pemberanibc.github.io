@@ -24,6 +24,18 @@ export const courtName = n => `Court ${COURT_LABEL[n] ?? n}`;
 // Firebase path everything for this edition is stored under.
 export const DB_ROOT = 'pt3';
 
+// Organising committee (Edition 3.0), for their certificates of appreciation. Most of them also played,
+// so they can download a player certificate too. kind picks the certificate background.
+export const ORGANISERS = [
+  { id: 'org-rasheed', name: 'Rasheed', role: 'Organising Committee', kind: 'organiser' },
+  { id: 'org-aizat', name: 'Aizat', role: 'Organising Committee', kind: 'organiser' },
+  { id: 'org-fareez', name: 'Fareez', role: 'Organising Committee', kind: 'organiser' },
+  { id: 'org-herman', name: 'Herman', role: 'Organising Committee', kind: 'organiser' },
+  { id: 'org-nizam', name: 'Nizam', role: 'Organising Committee', kind: 'organiser' },
+  { id: 'org-abgmie', name: 'Abg Mie', role: 'Organising Committee', kind: 'organiser' },
+  { id: 'org-taufik', name: 'Taufik', role: 'Head Judge', kind: 'head-judge' },
+];
+
 // Where e-certificate downloads are logged (Edition 2.0 used certLog, with the same pair ids).
 export const CERT_LOG = 'certLog3';
 

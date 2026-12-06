@@ -20,7 +20,7 @@ GitHub does not apply it: rules live in the Firebase console, so this file is th
 | `pt3` | Everyone (live scores, the live draw) | Signed-in accounts listed in `admins` |
 | `pt2` | Everyone (Edition 2.0 archive) | Admins |
 | `certLog` | Admins (who downloaded an Edition 2.0 certificate; kept as a record) | Nobody: Edition 2.0 certificates are closed |
-| `certLog3` | Admins (the scorer console at `/score/` shows who downloaded an Edition 3.0 certificate) | Anyone can add a new entry, never change or delete one. The validation rules below it keep entries to the exact shape the certificate page at `/cert/` sends: name 3–60 characters, a real pair id, one of the four certificate kinds, the format, and the server's own timestamp |
+| `certLog3` | Admins (the scorer console at `/score/` shows who downloaded an Edition 3.0 certificate) | Anyone can add a new entry, never change or delete one. The validation rules below it keep entries to the exact shape the certificate page at `/cert/` sends: name 3–60 characters, a real pair id or an organiser id (`org-…`), one of the six certificate kinds, the format, and the server's own timestamp |
 | `tournament` | Everyone (the Edition 1.0 archive page reads its saved results) | Nobody. Edition 1.0 used a passcode checked in the browser, which did not stop anyone writing; this closes it |
 | `jerseyTracker` | Nobody | Nobody. The old Jersey Payment Tracker page (names and payment status, open to anyone) is no longer on any site; the data stays in the console |
 | `familyNight` | Nobody | Nobody. The family scoreboard pages were removed from the site; the old scores stay in the database (export or delete them in the console) |

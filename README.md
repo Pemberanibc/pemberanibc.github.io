@@ -138,7 +138,10 @@ and download a PDF (A4 landscape) or an image; everything is drawn in the browse
 
 - **Which certificate.** `AWARDS` at the top of `cert/js/cert.js` maps the podium pairs to `champions`, `runners-up`
   and `third`; every other pair gets `participation`. Pairs come from `GROUPS` in `js/config.js`.
-- **Backgrounds.** `cert/assets/bg/{participation,champions,runners-up,third}.jpg` (3508 × 2480, 300 dpi) are rendered
+- **Organisers.** `ORGANISERS` in `js/config.js` lists the committee (and the head judge). They appear under
+  "Organisers" in the same dropdown and get a Certificate of Appreciation (`organiser` or `head-judge`) with their role
+  printed where a player's pair goes. Organisers who played can download both.
+- **Backgrounds.** `cert/assets/bg/{participation,champions,runners-up,third,organiser,head-judge}.jpg` (3508 × 2480, 300 dpi) are rendered
   from `tools/cert/template.html`. To change the wording, signatory or design, edit the template and run
   `node tools/cert/build.cjs` (needs Playwright with Chromium, and ffmpeg). The name and pair are drawn on top by
   `cert/js/cert.js`; their positions (`NAME`, `PAIR`) must match the template.

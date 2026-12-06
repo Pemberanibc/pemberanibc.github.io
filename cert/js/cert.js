@@ -3,7 +3,7 @@
 // Each download is logged (name, pair, kind, format) to Firebase so the committee
 // can see who has theirs in the scorer console (/score/).
 
-import { GROUPS } from '../../js/config.js';
+import { GROUPS, ORGANISERS } from '../../js/config.js';
 import { openStore } from '../../js/store.js';
 
 // Final standings → which certificate each pair receives.
@@ -17,6 +17,8 @@ const KINDS = {
   champions: { title: 'Champions · 1st place', note: 'Certificate of Achievement with the gold seal.', color: 'radial-gradient(circle at 35% 30%, #fff4c2, #FFC61A 55%, #8a6200)', badge: '1' },
   'runners-up': { title: 'Runners-up · 2nd place', note: 'Certificate of Achievement with the silver seal.', color: 'radial-gradient(circle at 35% 30%, #fff, #c9ccd2 55%, #5f636b)', badge: '2' },
   third: { title: 'Third place · 3rd', note: 'Certificate of Achievement with the bronze seal.', color: 'radial-gradient(circle at 35% 30%, #ffe2c4, #c8814a 55%, #6a3a14)', badge: '3' },
+  organiser: { title: 'Organising Committee', note: 'Certificate of Appreciation. Thank you for making it happen.', color: 'radial-gradient(circle at 35% 30%, #fff4c2, #FFC61A 55%, #8a6200)', badge: '★' },
+  'head-judge': { title: 'Head Judge', note: 'Certificate of Appreciation. Thank you for keeping it fair.', color: 'radial-gradient(circle at 35% 30%, #fff4c2, #FFC61A 55%, #8a6200)', badge: '★' },
 };
 
 // Positions on the 3508 × 2480 background (A4 landscape at 300 dpi), matching tools/cert/template.html.
@@ -56,9 +58,11 @@ function loadTemplate(kind) {
   return templates[kind];
 }
 
+// The select holds the 12 pairs and the organisers. For an organiser, their role is printed where a player's pair goes.
 const PAIRS = GROUPS.flatMap(g => g.pairs);
-const currentKind = () => AWARDS[$('#pair').value] || 'participation';
-const currentPair = () => PAIRS.find(p => p.id === $('#pair').value);
+const org = () => ORGANISERS.find(o => o.id === $('#pair').value);
+const currentKind = () => org()?.kind || AWARDS[$('#pair').value] || 'participation';
+const currentPair = () => { const o = org(); return o ? { name: o.role } : PAIRS.find(p => p.id === $('#pair').value); };
 
 let drawSeq = 0;
 let latest = Promise.resolve();
@@ -188,7 +192,8 @@ $('#shareBtn').onclick = () => withBusy(async () => {
 // Pair list from the tournament config, grouped like the site; podium pairs marked.
 const MEDAL = { champions: ' 🥇', 'runners-up': ' 🥈', third: ' 🥉' };
 $('#pair').innerHTML = '<option value="">Select your pair…</option>' + GROUPS.map(g =>
-  `<optgroup label="${g.name}">${g.pairs.map(p => `<option value="${p.id}">${p.name}${MEDAL[AWARDS[p.id]] || ''}</option>`).join('')}</optgroup>`).join('');
+  `<optgroup label="${g.name}">${g.pairs.map(p => `<option value="${p.id}">${p.name}${MEDAL[AWARDS[p.id]] || ''}</option>`).join('')}</optgroup>`).join('') +
+  `<optgroup label="Organisers">${ORGANISERS.map(o => `<option value="${o.id}">${o.name} · ${o.role}</option>`).join('')}</optgroup>`;
 
 // Only offer Share where the phone can share files (most iPhones and Androids).
 try {
