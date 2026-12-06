@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pemberani Badminton Club</title>
-  <meta name="description" content="Pemberani Badminton Club. Brave on court, family off it. Home of the Pemberani Badminton Tournament: results, champions, photos and e-certificates.">
+  <meta name="description" content="Pemberani Badminton Club. Berbagai latar belakang, satu gelanggang. Many backgrounds, one court.">
   <meta name="theme-color" content="#050505">
   <meta property="og:title" content="Pemberani Badminton Club">
-  <meta property="og:description" content="Brave on court. Family off it. Edition 3.0 champions: Rosli & Am.">
+  <meta property="og:description" content="Berbagai latar belakang. Satu gelanggang. Many backgrounds, one court.">
   <meta property="og:image" content="https://pemberanibc.github.io/assets/club/og.jpg">
   <meta property="og:url" content="https://pemberanibc.github.io/">
   <meta property="og:type" content="website">
@@ -16,41 +16,35 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/club/group.jpg">
   <link rel="stylesheet" href="css/club.css">
 </head>
 <body>
 
-<a class="skip" href="#club">Skip to content</a>
-
 <!-- ── NAV ── -->
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="brand" href="#top" aria-label="Pemberani Badminton Club, home">
-      <img src="assets/e3/crest-240.webp" alt="" width="34" height="47">
+      <img src="assets/e3/crest-240.webp" alt="" width="32" height="45">
       <span><b>Pemberani</b><small>Badminton Club</small></span>
     </a>
     <nav class="links" aria-label="Sections">
-      <a href="#club">The Club</a>
-      <a href="#edition3">Edition 3.0</a>
-      <a href="#fame">Hall of Fame</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#family">Family</a>
+      <a href="#kapten">Kami</a>
+      <a href="#juara">Juara</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#keluarga">Keluarga</a>
     </nav>
-    <a class="nav-cta" href="cert/">E-certificate</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </header>
 
 <div class="menu" id="menu" hidden>
   <nav aria-label="Menu">
-    <a href="#club"><span>01</span>The Club</a>
-    <a href="#edition3"><span>02</span>Edition 3.0</a>
-    <a href="#fame"><span>03</span>Hall of Fame</a>
-    <a href="#gallery"><span>04</span>Gallery</a>
-    <a href="#family"><span>05</span>Family</a>
-    <a href="cert/" class="y"><span>→</span>Get your e-certificate</a>
+    <a href="#kapten"><span>01</span>Kami</a>
+    <a href="#juara"><span>02</span>Juara</a>
+    <a href="#galeri"><span>03</span>Galeri</a>
+    <a href="#keluarga"><span>04</span>Keluarga</a>
   </nav>
 </div>
 
@@ -60,218 +54,173 @@
   <section class="hero" aria-label="Pemberani Badminton Club">
     <div class="hero-bg" aria-hidden="true"><img src="assets/club/group.jpg" alt="" fetchpriority="high"></div>
     <div class="hero-shade" aria-hidden="true"></div>
+
+    <!-- one shuttle, one rally across the hero -->
+    <div class="sx" aria-hidden="true"><svg class="shuttle" viewBox="0 0 64 96">
+      <defs><linearGradient id="sk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9d4c7"/></linearGradient></defs>
+      <path d="M8 4 L56 4 L40 62 L24 62 Z" fill="url(#sk)" opacity=".95"/>
+      <path d="M16 4 L28 62 M32 4 L32 62 M48 4 L36 62 M12 22 L52 22 M18 42 L46 42" stroke="#b9b2a0" stroke-width="1.6" fill="none"/>
+      <rect x="22" y="60" width="20" height="8" rx="2" fill="#FFC61A"/>
+      <path d="M22 68 Q32 98 42 68 Z" fill="#f4efe4"/>
+    </svg></div>
+
     <div class="hero-in">
-      <p class="eyebrow up">Home of the Pemberani Badminton Tournament</p>
-      <h1 class="hero-title">
-        <span class="w1 up">Pemberani</span>
-        <span class="w2 up">Badminton <em>Club</em></span>
-      </h1>
-      <p class="hero-tag up">Brave on court. Family off it.<br><span>Berani di gelanggang · Keluarga di luar.</span></p>
-      <div class="hero-cta up">
-        <a class="btn btn-y" href="#edition3">Edition 3.0 recap <span aria-hidden="true">↓</span></a>
-        <a class="btn btn-line" href="cert/">Get your e-certificate <span aria-hidden="true">→</span></a>
-      </div>
+      <p class="eyebrow fade" style="--d:.1s"><img src="assets/e3/crest-240.webp" alt="" width="22" height="31"> Badminton Club · Sejak Edition 1.0</p>
+      <h1 class="title" aria-label="Pemberani"><span class="split" data-split>Pemberani</span></h1>
+      <p class="hero-sub fade" style="--d:1.05s">
+        <span class="serif">Berbagai latar belakang.</span>
+        <span class="serif y">Satu gelanggang.</span>
+      </p>
+      <p class="hero-en fade" style="--d:1.25s">Many backgrounds. One court.</p>
     </div>
-    <dl class="hero-facts up">
-      <div><dt>Tournaments</dt><dd>03</dd></div>
-      <div><dt>Players in 3.0</dt><dd>24</dd></div>
-      <div><dt>Latest champions</dt><dd>Rosli &amp; Am</dd></div>
-    </dl>
+    <a class="cue fade" href="#kapten" style="--d:1.5s" aria-label="Scroll to the club"><span>Kenali kami</span><i></i></a>
   </section>
 
-  <!-- ═════════ MARQUEE ═════════ -->
-  <div class="band" aria-hidden="true">
-    <div class="band-track">
-      <span>Courage</span><i>✦</i><span>Pride</span><i>✦</i><span>Family</span><i>✦</i><span>Berani</span><i>✦</i><span>Lebih sengit</span><i>✦</i><span>Satu keluarga</span><i>✦</i>
-      <span>Courage</span><i>✦</i><span>Pride</span><i>✦</i><span>Family</span><i>✦</i><span>Berani</span><i>✦</i><span>Lebih sengit</span><i>✦</i><span>Satu keluarga</span><i>✦</i>
-    </div>
-  </div>
-
-  <!-- ═════════ THE CLUB ═════════ -->
-  <section class="sec club" id="club">
-    <div class="wrap club-grid">
-      <div class="club-copy">
-        <p class="kicker rv"><b>01</b> The Club</p>
-        <h2 class="h2 rv">We are<br><span class="y">Pemberani.</span></h2>
-        <p class="lede rv"><em>Pemberani</em> means <b>the brave one</b>. We're a badminton family of friends, colleagues, partners and kids, who turn up for the game and stay for each other.</p>
-        <p class="rv">We play hard, we play fair, and nobody leaves before the group photo. Three tournaments in, the rallies are longer, the rivalries are fiercer and that photo keeps getting bigger.</p>
-        <div class="values">
-          <article class="val rv"><span>01</span><h3>Courage</h3><p>Go for the smash. Step up when it's 20–20.</p></article>
-          <article class="val rv"><span>02</span><h3>Pride</h3><p>Win with pride, lose with respect, shake every hand.</p></article>
-          <article class="val rv"><span>03</span><h3>Family</h3><p>Players, partners, kids and supporters: everyone belongs.</p></article>
+  <!-- ═════════ CAPTAIN'S WORDS (scroll-lit) ═════════ -->
+  <section class="kapten" id="kapten" aria-labelledby="kaptenH">
+    <div class="kapten-pin">
+      <div class="wrap">
+        <p class="kicker"><b>01</b> <span id="kaptenH">Kata Kapten</span></p>
+        <blockquote class="quote" id="quote">
+          <p data-words>Berbagai latar belakang. Ada datang dari pelbagai agensi, berbagai jawatan, kerajaan dan swasta, dan berbagai umur. Ada yang masih bujang, ada yang dah jadi ayah, ada juga yang dah jadi atok. Tapi di atas lapangan, <mark>semuanya jadi satu.</mark> Semua atas dasar minat yang sama, iaitu <mark>bulu tangkis.</mark> 🔥</p>
+        </blockquote>
+        <div class="sig">
+          <span class="sig-name">Fareez</span>
+          <span class="sig-role">Kapten · Pemberani Badminton Club</span>
         </div>
       </div>
-      <div class="stack" aria-label="Club photos">
-        <figure class="ph p1 rv"><img src="assets/club/sm/selfie.jpg" alt="Players taking a group selfie on court" loading="lazy"></figure>
-        <figure class="ph p2 rv"><img src="assets/club/sm/racket.jpg" alt="Two players shaking hands at the net" loading="lazy"></figure>
-        <figure class="ph p3 rv"><img src="assets/club/sm/m-kid.jpg" alt="Players with a young supporter" loading="lazy"></figure>
-        <span class="stamp rv" aria-hidden="true">Stay<b>brave</b></span>
+    </div>
+  </section>
+  <div class="quote-en-wrap">
+    <div class="wrap"><p class="quote-en rv"><span>In English</span>“Different backgrounds. From different agencies and positions, government and private, every age. Some still single, some already fathers, some even grandfathers. But on the court, we all become one, brought together by the same love: badminton.”</p></div>
+  </div>
+
+  <!-- ═════════ ONE ═════════ -->
+  <section class="satu" aria-label="Semuanya jadi satu">
+    <div class="satu-stage" id="satu">
+      <span class="pill q1">Kerajaan</span>
+      <span class="pill q2">Swasta</span>
+      <span class="pill q3">Pelbagai agensi</span>
+      <span class="pill q4">Pelbagai jawatan</span>
+      <span class="pill q5">Bujang</span>
+      <span class="pill q6">Ayah</span>
+      <span class="pill q7">Atok</span>
+      <div class="satu-core">
+        <p class="satu-k">Di atas lapangan</p>
+        <p class="satu-w"><span>Satu.</span></p>
+        <p class="satu-s serif">Semuanya jadi satu.</p>
       </div>
     </div>
   </section>
 
-  <!-- ═════════ EDITION 3.0 ═════════ -->
-  <section class="sec e3" id="edition3">
-    <div class="e3-photo" aria-hidden="true"><img src="assets/club/podium.jpg" alt="" loading="lazy"></div>
+  <!-- ═════════ VALUES ═════════ -->
+  <section class="sec values" aria-labelledby="valH">
     <div class="wrap">
-      <p class="kicker rv"><b>02</b> Latest tournament</p>
-      <h2 class="h2 rv">Edition 3.0.<br><span class="outline">That's a wrap.</span></h2>
-      <p class="meta rv">Saturday 05.12.2026 · Andalas Sports Complex · Courts C4 &amp; C5</p>
-
-      <div class="podium">
-        <article class="pod pod2 rv">
-          <span class="pl">2</span>
-          <p class="pk">Runners-up · Naib Juara</p>
-          <h3>Syahir &amp; Samad</h3>
-          <p class="pn">Perfect 5–0 in the group stage.</p>
+      <p class="kicker rv"><b>02</b> <span id="valH">Apa yang kami pegang</span></p>
+      <div class="vgrid">
+        <article class="vcard rv">
+          <figure><img src="assets/club/sm/rally.jpg" alt="A rally on court" loading="lazy"></figure>
+          <div class="vtxt"><span>01</span><h3>Berani</h3><p>Courage. Go for the smash, even at 20–20.</p></div>
         </article>
-        <article class="pod pod1 rv">
-          <span class="pl">1</span>
-          <p class="pk">Champions · Juara</p>
-          <h3>Rosli &amp; Am</h3>
-          <p class="score">Final <b>15–10</b> · <b>15–10</b></p>
-          <p class="pn">7–1 in matches · 10–1 in games · 191–99 in points</p>
+        <article class="vcard rv" style="--d:.1s">
+          <figure><img src="assets/club/sm/racket.jpg" alt="Two players shaking hands at the net" loading="lazy"></figure>
+          <div class="vtxt"><span>02</span><h3>Bangga</h3><p>Pride. Win with pride, lose with respect, shake every hand.</p></div>
         </article>
-        <article class="pod pod3 rv">
-          <span class="pl">3</span>
-          <p class="pk">Third place · Tempat Ketiga</p>
-          <h3>Fauzie Gigi &amp; Jai</h3>
-          <p class="pn">The only pair to beat the champions.</p>
+        <article class="vcard rv" style="--d:.2s">
+          <figure><img src="assets/club/sm/selfie.jpg" alt="Players taking a group selfie" loading="lazy"></figure>
+          <div class="vtxt"><span>03</span><h3>Keluarga</h3><p>Family. Players, partners, kids and supporters. Everyone belongs.</p></div>
         </article>
-      </div>
-
-      <dl class="stats">
-        <div class="rv"><dd data-count="38">38</dd><dt>Matches</dt></div>
-        <div class="rv"><dd data-count="47">47</dd><dt>Games</dt></div>
-        <div class="rv"><dd data-count="1436">1,436</dd><dt>Points</dt></div>
-        <div class="rv"><dd data-count="12">12</dd><dt>Pairs</dt></div>
-      </dl>
-
-      <h3 class="sub rv">The battles</h3>
-      <div class="battles" id="battles">
-        <article class="bt rv"><p class="bk">Giant killers</p><p class="bs">21–17</p><h4>Fauzie Gigi &amp; Jai</h4><p>over Rosli &amp; Am, Group A. The only defeat the champions took all day.</p></article>
-        <article class="bt rv"><p class="bk">Biggest win</p><p class="bs">21–4</p><h4>Syahir &amp; Samad</h4><p>over Herman &amp; Poknik, Group B. Seventeen points clear.</p></article>
-        <article class="bt rv"><p class="bk">Decided by one point</p><p class="bs">21–20</p><h4>Twice</h4><p>Fauzie Gigi &amp; Jai over Muizz &amp; Fareez, and Rasheed &amp; Abdel over Herman &amp; Poknik.</p></article>
-        <article class="bt rv"><p class="bk">The only 3-game match</p><p class="bs">9–15 · 15–7 · 15–7</p><h4>Fauzie Gigi &amp; Jai</h4><p>over Daus &amp; Abg Fizan in the quarter-final. Lost the first, won the match.</p></article>
-        <article class="bt rv"><p class="bk">Flawless</p><p class="bs">5–0</p><h4>Syahir &amp; Samad</h4><p>A perfect group stage, all the way to the final.</p></article>
-      </div>
-
-      <div class="e3-cta rv">
-        <a class="btn btn-y" href="live/">Full results &amp; bracket <span aria-hidden="true">→</span></a>
-        <a class="btn btn-line" href="cert/">Get your e-certificate</a>
-        <a class="btn btn-line" href="edition3/">Edition 3.0 page</a>
       </div>
     </div>
   </section>
 
-  <!-- ═════════ HALL OF FAME ═════════ -->
-  <section class="sec fame" id="fame">
+  <!-- ═════════ CHAMPIONS ═════════ -->
+  <section class="sec juara" id="juara" aria-labelledby="juaraH">
     <div class="wrap">
       <p class="kicker rv"><b>03</b> Hall of Fame</p>
-      <h2 class="h2 rv">Every edition.<br><span class="y">Every champion.</span></h2>
+      <h2 class="h2 rv" id="juaraH">Juara <span class="serif y">kami.</span></h2>
+      <p class="lede rv">Three editions of the Pemberani Badminton Tournament. Every podium, remembered.</p>
 
-      <ol class="eds">
-        <li class="ed ed-next rv">
-          <div class="ed-no">4.0</div>
-          <div class="ed-body">
-            <p class="ed-k">Next edition</p>
-            <h3>Your name here?</h3>
-            <p class="ed-n">The date will be announced in the group. Start practising those smashes.</p>
-          </div>
-        </li>
-        <li class="ed rv">
-          <div class="ed-no">3.0</div>
-          <figure class="ed-ph"><img src="assets/club/sm/podium.jpg" alt="Edition 3.0 podium with the trophy" loading="lazy"></figure>
-          <div class="ed-body">
-            <p class="ed-k">05 December 2026 · Andalas Sports Complex</p>
-            <ul class="ed-pod">
-              <li><b class="m g">1</b>Rosli &amp; Am</li>
+      <div class="eds">
+        <article class="ed rv">
+          <div class="ed-bg"><img src="assets/club/sm/podium.jpg" alt="" loading="lazy"></div>
+          <div class="ed-in">
+            <p class="ed-no">3.0</p>
+            <p class="ed-k">05.12.2026 · Juara</p>
+            <h3>Rosli &amp; Am</h3>
+            <ul>
               <li><b class="m s">2</b>Syahir &amp; Samad</li>
               <li><b class="m b">3</b>Fauzie Gigi &amp; Jai</li>
             </ul>
-            <a class="ed-a" href="edition3/">Edition 3.0 →</a> <a class="ed-a" href="live/">Results →</a>
+            <a href="edition3/">Arkib Edition 3.0 <span aria-hidden="true">→</span></a>
           </div>
-        </li>
-        <li class="ed rv">
-          <div class="ed-no">2.0</div>
-          <figure class="ed-ph"><img src="assets/e3/champions-e2.jpg" alt="Edition 2.0 champions" loading="lazy"></figure>
-          <div class="ed-body">
-            <p class="ed-k">26 September 2026</p>
-            <ul class="ed-pod">
-              <li><b class="m g">1</b>Muizz &amp; Daus</li>
+        </article>
+        <article class="ed rv" style="--d:.1s">
+          <div class="ed-bg"><img src="assets/e3/champions-e2.jpg" alt="" loading="lazy"></div>
+          <div class="ed-in">
+            <p class="ed-no">2.0</p>
+            <p class="ed-k">26.09.2026 · Juara</p>
+            <h3>Muizz &amp; Daus</h3>
+            <ul>
               <li><b class="m s">2</b>Soul &amp; Aizat</li>
               <li><b class="m b">3</b>Paul &amp; Jai</li>
             </ul>
-            <a class="ed-a" href="edition2/">Edition 2.0 archive →</a>
+            <a href="edition2/">Arkib Edition 2.0 <span aria-hidden="true">→</span></a>
           </div>
-        </li>
-        <li class="ed rv">
-          <div class="ed-no">1.0</div>
-          <figure class="ed-ph"><img src="assets/e3/champions-e1.jpg" alt="Rasheed and Jai, Edition 1.0 champions" loading="lazy"></figure>
-          <div class="ed-body">
-            <p class="ed-k">The first Pemberani tournament</p>
-            <ul class="ed-pod">
-              <li><b class="m g">1</b>Rasheed &amp; Jai</li>
+        </article>
+        <article class="ed rv" style="--d:.2s">
+          <div class="ed-bg"><img src="assets/e3/champions-e1.jpg" alt="" loading="lazy"></div>
+          <div class="ed-in">
+            <p class="ed-no">1.0</p>
+            <p class="ed-k">The first · Juara</p>
+            <h3>Rasheed &amp; Jai</h3>
+            <ul>
               <li><b class="m s">2</b>Herman &amp; Syahir</li>
               <li><b class="m b">3</b>Aizat &amp; Awie</li>
             </ul>
-            <a class="ed-a" href="edition1/">Edition 1.0 archive →</a>
+            <a href="edition1/">Arkib Edition 1.0 <span aria-hidden="true">→</span></a>
           </div>
-        </li>
-      </ol>
-      <p class="fame-note rv">Jai is the only player with a medal from all three editions: gold in 1.0, bronze in 2.0 and bronze in 3.0.</p>
+        </article>
+      </div>
+      <p class="next rv"><span>4.0</span> Edisi seterusnya: nama anda di sini?</p>
     </div>
   </section>
 
   <!-- ═════════ GALLERY ═════════ -->
-  <section class="sec gallery" id="gallery">
+  <section class="sec galeri" id="galeri" aria-labelledby="galH">
     <div class="wrap">
-      <p class="kicker rv"><b>04</b> Gallery</p>
-      <h2 class="h2 rv">Moments.</h2>
-      <p class="lede rv">Edition 3.0, from first serve to the last group photo. Tap a photo to see it large.</p>
-      <div class="masonry" id="masonry"></div>
+      <p class="kicker rv"><b>04</b> Galeri</p>
+      <h2 class="h2 rv" id="galH">Momen <span class="serif y">kami.</span></h2>
     </div>
+    <div class="reel" id="reelA"></div>
+    <div class="reel rev" id="reelB"></div>
+    <div class="wrap"><button class="btn rv" id="openAll" type="button">Lihat semua gambar <span aria-hidden="true">→</span></button></div>
   </section>
 
   <!-- ═════════ FAMILY ═════════ -->
-  <section class="sec family" id="family">
+  <section class="sec keluarga" id="keluarga" aria-labelledby="famH">
     <div class="wrap">
-      <p class="kicker rv"><b>05</b> The Family</p>
-      <h2 class="h2 rv">24 players.<br><span class="y">One family.</span></h2>
-      <p class="lede rv">Everyone who stepped on court for Edition 3.0, and the crew who made it happen.</p>
+      <p class="kicker rv"><b>05</b> Keluarga</p>
+      <h2 class="h2 rv" id="famH">Satu minat.<br><span class="serif y">Satu keluarga.</span></h2>
     </div>
-    <div class="roll" aria-label="Edition 3.0 players"><div class="roll-track" id="rollPlayers"></div></div>
-    <div class="roll rev" aria-label="Edition 3.0 crew"><div class="roll-track" id="rollCrew"></div></div>
-  </section>
-
-  <!-- ═════════ QUICK LINKS ═════════ -->
-  <section class="sec quick">
-    <div class="wrap">
-      <p class="kicker rv"><b>06</b> Around the club</p>
-      <div class="qgrid">
-        <a class="q q-big rv" href="cert/"><span class="q-k">Edition 3.0</span><h3>E-certificates</h3><p>Type your name, pick your pair or role, download it. Players and organisers.</p><span class="q-go">→</span></a>
-        <a class="q rv" href="live/"><span class="q-k">Results</span><h3>Match Centre</h3><p>Every Edition 3.0 score, the standings and the bracket.</p><span class="q-go">→</span></a>
-        <a class="q rv" href="edition3/"><span class="q-k">Archive</span><h3>Edition 3.0</h3><p>The tournament page as it was on the day.</p><span class="q-go">→</span></a>
-        <a class="q rv" href="edition2/"><span class="q-k">Archive</span><h3>Edition 2.0</h3><p>Results, standings and brackets.</p><span class="q-go">→</span></a>
-        <a class="q rv" href="edition1/"><span class="q-k">Archive</span><h3>Edition 1.0</h3><p>Where it all started.</p><span class="q-go">→</span></a>
-      </div>
-    </div>
+    <div class="roll" aria-label="Players"><div class="roll-track" id="rollPlayers"></div></div>
+    <div class="roll rev" aria-label="Crew"><div class="roll-track" id="rollCrew"></div></div>
   </section>
 
   <!-- ═════════ FINALE ═════════ -->
   <section class="finale">
     <img class="fin-crest" src="assets/e3/crest-480.webp" alt="" loading="lazy" width="480" height="669">
-    <p class="kicker plain rv">Until next time</p>
-    <h2 class="fin-t rv"><span>See you in</span><span class="y">Edition 4.0.</span></h2>
-    <p class="fin-s rv">Stay brave. <span>Kekal berani.</span></p>
+    <h2 class="fin-t rv"><span>Jumpa di</span><span class="y">gelanggang.</span></h2>
+    <p class="fin-s rv serif">See you on court. Stay brave.</p>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><img src="assets/icon.png" alt="" width="28" height="28"><span>Pemberani Badminton Club</span></div>
-    <nav aria-label="Footer">
-      <a href="cert/">E-certificates</a><a href="live/">Match Centre</a><a href="edition3/">Edition 3.0</a><a href="edition2/">Edition 2.0</a><a href="edition1/">Edition 1.0</a><a href="score/">Scorers</a>
+    <nav aria-label="Archives">
+      <span>Arkib</span>
+      <a href="edition3/">Edition 3.0</a><a href="edition2/">Edition 2.0</a><a href="edition1/">Edition 1.0</a><a href="live/">Keputusan 3.0</a>
     </nav>
     <p>© 2026 Pemberani Badminton Club</p>
   </div>
