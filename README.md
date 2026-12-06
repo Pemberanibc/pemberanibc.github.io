@@ -1,19 +1,22 @@
 <p align="center"><img src=".github/social-preview.png" alt="Pemberani Tournament · Edition 3.0" width="760"></p>
 
-# Pemberani Tournament · Edition 3.0
+# Pemberani Badminton Club
 
-Campaign site, live scores, fixtures, standings and bracket for the Pemberani Badminton Club tournament.
+The club website, with the Pemberani Badminton Tournament inside it: results, champions, photos, e-certificates,
+live scoring and the archives of every edition.
 Live at **https://pemberanibc.github.io/**. Static site for GitHub Pages, with Firebase Realtime Database for live scoring. No build step and no frameworks:
 plain HTML, CSS and JavaScript modules.
 
 **Edition 3.0:** Saturday 5 December 2026 · 10 AM – 5 PM · Andalas Sports Complex · Courts C4 and C5.
 
-Both Edition 3.0 pages have an **EN / BM** switch at the top. The choice is remembered on that phone, and phones set to Malay open in BM.
+The Edition 3.0 page and the Match Centre have an **EN / BM** switch at the top. The choice is remembered on that phone, and phones set to Malay open in BM.
 
 | Page | Who uses it |
 | --- | --- |
-| [`/`](https://pemberanibc.github.io/) | Everyone: the Edition 3.0 story (hero, statement, champions, format, players and pots, prizes) with a short "on court now" strip linking to the Match Centre |
-| [`/live/`](https://pemberanibc.github.io/live/) | The Match Centre: live courts, latest results, match of the day, fixtures, standings with the qualification race, bracket and pairs. Share this on the day |
+| [`/`](https://pemberanibc.github.io/) | Everyone: the club homepage (the club, Edition 3.0 recap, Hall of Fame of every edition, photo gallery, roll call of players and crew, links) |
+| [`/cert/`](https://pemberanibc.github.io/cert/) | Players and organisers: Edition 3.0 e-certificates |
+| [`/edition3/`](https://pemberanibc.github.io/edition3/) | The Edition 3.0 tournament page, kept as an archive (banner at the top links back to the club site) |
+| [`/live/`](https://pemberanibc.github.io/live/) | The Match Centre (Edition 3.0 results): live courts, latest results, match of the day, fixtures, standings with the qualification race, bracket and pairs. Share this on the day |
 | [`/score/`](https://pemberanibc.github.io/score/) | Umpires and committee: tap-to-score console (sign-in required) |
 | [`/draw/`](https://pemberanibc.github.io/draw/) | The live group draw, run from a phone. See `draw/README.md` |
 | [`/edition2/`](https://pemberanibc.github.io/edition2/) | Edition 2.0 site, kept as an archive |
@@ -24,7 +27,8 @@ Old links (`live.html`, `score.html`, `cert.html`) still work: `404.html` sends 
 ## Files
 
 ```
-index.html              home page: the Edition 3.0 campaign
+index.html              home page: the club (css/club.css, js/club.js, photos in assets/club/)
+edition3/               Edition 3.0 tournament page (archive; uses css/e3.css and js/e3/)
 404.html                "page not found", and redirects for old links
 live/                   Match Centre
 score/                  scorer console (sign-in)
@@ -44,7 +48,8 @@ js/store.js             Firebase / demo data layer
 js/score.js             scorer console behaviour
 js/firebase-config.js   Firebase web config (public by design, see Security)
 assets/                 crest.png and icon.png (shared by every page)
-assets/e3/              Edition 3.0 photos and the link-preview image (og.jpg)
+assets/e3/              Edition 3.0 tournament page photos and its link-preview image (og.jpg)
+assets/club/            club homepage photos (full size + sm/ thumbnails) and its link-preview image (og.jpg)
 
 firebase/               recommended database security rules (own README)
 tools/draw-film/        source of the group-draw video; not part of the website (own README)
