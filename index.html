@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pemberani Badminton Club</title>
+  <!-- pick the saved language before anything paints, so there is no flash of the other one -->
+  <script>try { if (localStorage.getItem('pbc-lang') === 'en') document.documentElement.lang = 'en'; } catch (e) {}</script>
   <meta name="description" content="Pemberani Badminton Club. Berbagai latar belakang, satu gelanggang. Many backgrounds, one court.">
   <meta name="theme-color" content="#050505">
   <meta property="og:title" content="Pemberani Badminton Club">
@@ -22,29 +24,36 @@
 </head>
 <body>
 
+<!-- Every piece of copy comes as a pair: lang="ms" and lang="en". The stylesheet shows the one matching <html lang>. -->
+
 <!-- ── NAV ── -->
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a class="brand" href="#top" aria-label="Pemberani Badminton Club, home">
+    <a class="brand" href="#top" aria-label="Pemberani Badminton Club">
       <img src="assets/e3/crest-240.webp" alt="" width="32" height="45">
       <span><b>Pemberani</b><small>Badminton Club</small></span>
     </a>
     <nav class="links" aria-label="Sections">
-      <a href="#kapten">Kami</a>
-      <a href="#juara">Juara</a>
-      <a href="#galeri">Galeri</a>
-      <a href="#keluarga">Keluarga</a>
+      <a href="#kapten"><span lang="ms">Kami</span><span lang="en">About</span></a>
+      <a href="#juara"><span lang="ms">Juara</span><span lang="en">Champions</span></a>
+      <a href="#galeri"><span lang="ms">Galeri</span><span lang="en">Gallery</span></a>
+      <a href="#keluarga"><span lang="ms">Keluarga</span><span lang="en">Family</span></a>
     </nav>
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <i aria-hidden="true"></i>
+      <button type="button" data-set="ms" aria-pressed="true" aria-label="Bahasa Melayu">BM</button>
+      <button type="button" data-set="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </header>
 
 <div class="menu" id="menu" hidden>
   <nav aria-label="Menu">
-    <a href="#kapten"><span>01</span>Kami</a>
-    <a href="#juara"><span>02</span>Juara</a>
-    <a href="#galeri"><span>03</span>Galeri</a>
-    <a href="#keluarga"><span>04</span>Keluarga</a>
+    <a href="#kapten"><span class="n">01</span><span lang="ms">Kami</span><span lang="en">About</span></a>
+    <a href="#juara"><span class="n">02</span><span lang="ms">Juara</span><span lang="en">Champions</span></a>
+    <a href="#galeri"><span class="n">03</span><span lang="ms">Galeri</span><span lang="en">Gallery</span></a>
+    <a href="#keluarga"><span class="n">04</span><span lang="ms">Keluarga</span><span lang="en">Family</span></a>
   </nav>
 </div>
 
@@ -65,50 +74,48 @@
     </svg></div>
 
     <div class="hero-in">
-      <p class="eyebrow fade" style="--d:.1s"><img src="assets/e3/crest-240.webp" alt="" width="22" height="31"> Badminton Club · Sejak Edition 1.0</p>
+      <p class="eyebrow fade" style="--d:.1s"><img src="assets/e3/crest-240.webp" alt="" width="22" height="31">
+        <span lang="ms">Kelab Badminton · Sejak Edisi 1.0</span><span lang="en">Badminton Club · Since Edition 1.0</span></p>
       <h1 class="title" aria-label="Pemberani"><span class="split" data-split>Pemberani</span></h1>
       <p class="hero-sub fade" style="--d:1.05s">
-        <span class="serif">Berbagai latar belakang.</span>
-        <span class="serif y">Satu gelanggang.</span>
+        <span lang="ms"><span class="serif">Berbagai latar belakang.</span> <span class="serif y">Satu gelanggang.</span></span>
+        <span lang="en"><span class="serif">Many backgrounds.</span> <span class="serif y">One court.</span></span>
       </p>
-      <p class="hero-en fade" style="--d:1.25s">Many backgrounds. One court.</p>
     </div>
-    <a class="cue fade" href="#kapten" style="--d:1.5s" aria-label="Scroll to the club"><span>Kenali kami</span><i></i></a>
+    <a class="cue fade" href="#kapten" style="--d:1.5s"><span lang="ms">Kenali kami</span><span lang="en">Meet us</span><i></i></a>
   </section>
 
   <!-- ═════════ CAPTAIN'S WORDS (scroll-lit) ═════════ -->
   <section class="kapten" id="kapten" aria-labelledby="kaptenH">
     <div class="kapten-pin">
       <div class="wrap">
-        <p class="kicker"><b>01</b> <span id="kaptenH">Kata Kapten</span></p>
-        <blockquote class="quote" id="quote">
-          <p data-words>Berbagai latar belakang. Ada datang dari pelbagai agensi, berbagai jawatan, kerajaan dan swasta, dan berbagai umur. Ada yang masih bujang, ada yang dah jadi ayah, ada juga yang dah jadi atok. Tapi di atas lapangan, <mark>semuanya jadi satu.</mark> Semua atas dasar minat yang sama, iaitu <mark>bulu tangkis.</mark> 🔥</p>
+        <p class="kicker"><b>01</b> <span id="kaptenH"><span lang="ms">Kata Kapten</span><span lang="en">From the Captain</span></span></p>
+        <blockquote class="quote">
+          <p data-words lang="ms">Berbagai latar belakang. Ada datang dari pelbagai agensi, berbagai jawatan, kerajaan dan swasta, dan berbagai umur. Ada yang masih bujang, ada yang dah jadi ayah, ada juga yang dah jadi atok. Tapi di atas lapangan, <mark>semuanya jadi satu.</mark> Semua atas dasar minat yang sama, iaitu <mark>bulu tangkis.</mark> 🔥</p>
+          <p data-words lang="en">Different backgrounds. From different agencies and positions, government and private, every age. Some still single, some already fathers, some even grandfathers. But on the court, <mark>we all become one.</mark> All brought together by the same love: <mark>badminton.</mark> 🔥</p>
         </blockquote>
         <div class="sig">
-          <span class="sig-name">Fareez</span>
-          <span class="sig-role">Kapten · Pemberani Badminton Club</span>
+          <span><span class="sig-name">Fareez</span>
+          <span class="sig-role"><span lang="ms">Kapten</span><span lang="en">Captain</span> · Pemberani Badminton Club</span></span>
         </div>
       </div>
     </div>
   </section>
-  <div class="quote-en-wrap">
-    <div class="wrap"><p class="quote-en rv"><span>In English</span>“Different backgrounds. From different agencies and positions, government and private, every age. Some still single, some already fathers, some even grandfathers. But on the court, we all become one, brought together by the same love: badminton.”</p></div>
-  </div>
 
   <!-- ═════════ ONE ═════════ -->
-  <section class="satu" aria-label="Semuanya jadi satu">
+  <section class="satu" aria-labelledby="satuH">
     <div class="satu-stage" id="satu">
-      <span class="pill q1">Kerajaan</span>
-      <span class="pill q2">Swasta</span>
-      <span class="pill q3">Pelbagai agensi</span>
-      <span class="pill q4">Pelbagai jawatan</span>
-      <span class="pill q5">Bujang</span>
-      <span class="pill q6">Ayah</span>
-      <span class="pill q7">Atok</span>
+      <span class="pill q1"><span lang="ms">Kerajaan</span><span lang="en">Government</span></span>
+      <span class="pill q2"><span lang="ms">Swasta</span><span lang="en">Private</span></span>
+      <span class="pill q3"><span lang="ms">Pelbagai agensi</span><span lang="en">All agencies</span></span>
+      <span class="pill q4"><span lang="ms">Pelbagai jawatan</span><span lang="en">All positions</span></span>
+      <span class="pill q5"><span lang="ms">Bujang</span><span lang="en">Single</span></span>
+      <span class="pill q6"><span lang="ms">Ayah</span><span lang="en">Dads</span></span>
+      <span class="pill q7"><span lang="ms">Atok</span><span lang="en">Grandads</span></span>
       <div class="satu-core">
-        <p class="satu-k">Di atas lapangan</p>
-        <p class="satu-w"><span>Satu.</span></p>
-        <p class="satu-s serif">Semuanya jadi satu.</p>
+        <p class="satu-k"><span lang="ms">Di atas lapangan</span><span lang="en">On the court</span></p>
+        <p class="satu-w" id="satuH"><span lang="ms">Satu.</span><span lang="en">One.</span></p>
+        <p class="satu-s serif"><span lang="ms">Semuanya jadi satu.</span><span lang="en">We all become one.</span></p>
       </div>
     </div>
   </section>
@@ -116,92 +123,109 @@
   <!-- ═════════ VALUES ═════════ -->
   <section class="sec values" aria-labelledby="valH">
     <div class="wrap">
-      <p class="kicker rv"><b>02</b> <span id="valH">Apa yang kami pegang</span></p>
+      <p class="kicker rv"><b>02</b> <span id="valH"><span lang="ms">Apa yang kami pegang</span><span lang="en">What we stand for</span></span></p>
       <div class="vgrid">
         <article class="vcard rv">
-          <figure><img src="assets/club/sm/rally.jpg" alt="A rally on court" loading="lazy"></figure>
-          <div class="vtxt"><span>01</span><h3>Berani</h3><p>Courage. Go for the smash, even at 20–20.</p></div>
+          <figure><img src="assets/club/sm/rally.jpg" alt="" loading="lazy"></figure>
+          <div class="vtxt"><span class="vn">01</span>
+            <h3><span lang="ms">Berani</span><span lang="en">Brave</span></h3>
+            <p><span lang="ms">Berani mencuba. Tetap pukul smash, walaupun 20–20.</span><span lang="en">Go for the smash, even at 20–20.</span></p></div>
         </article>
-        <article class="vcard rv" style="--d:.1s">
-          <figure><img src="assets/club/sm/racket.jpg" alt="Two players shaking hands at the net" loading="lazy"></figure>
-          <div class="vtxt"><span>02</span><h3>Bangga</h3><p>Pride. Win with pride, lose with respect, shake every hand.</p></div>
+        <article class="vcard rv" style="--d:.1s; --pos: 42% 40%">
+          <figure><img src="assets/club/sm/net.jpg" alt="" loading="lazy"></figure>
+          <div class="vtxt"><span class="vn">02</span>
+            <h3><span lang="ms">Bangga</span><span lang="en">Proud</span></h3>
+            <p><span lang="ms">Menang dengan bangga, kalah dengan hormat. High five di net, setiap perlawanan.</span><span lang="en">Win with pride, lose with respect. A high five over the net, every match.</span></p></div>
         </article>
         <article class="vcard rv" style="--d:.2s">
-          <figure><img src="assets/club/sm/selfie.jpg" alt="Players taking a group selfie" loading="lazy"></figure>
-          <div class="vtxt"><span>03</span><h3>Keluarga</h3><p>Family. Players, partners, kids and supporters. Everyone belongs.</p></div>
+          <figure><img src="assets/club/sm/selfie.jpg" alt="" loading="lazy"></figure>
+          <div class="vtxt"><span class="vn">03</span>
+            <h3><span lang="ms">Keluarga</span><span lang="en">Family</span></h3>
+            <p><span lang="ms">Pemain, pasangan, anak-anak dan penyokong. Semua ada tempat di sini.</span><span lang="en">Players, partners, kids and supporters. Everyone belongs here.</span></p></div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ═════════ NUMBERS ═════════ -->
+  <section class="sec angka" aria-labelledby="angkaH">
+    <div class="wrap">
+      <p class="kicker rv"><b>03</b> <span id="angkaH"><span lang="ms">Pemberani dalam angka</span><span lang="en">Pemberani by the numbers</span></span></p>
+      <div class="stats" id="stats">
+        <div class="stat"><b data-count="3">3</b><span lang="ms">Edisi kejohanan</span><span lang="en">Tournament editions</span></div>
+        <div class="stat"><b data-count="24">24</b><span lang="ms">Pemain di Edisi 3.0</span><span lang="en">Players at Edition 3.0</span></div>
+        <div class="stat"><b data-count="38">38</b><span lang="ms">Perlawanan dalam satu hari</span><span lang="en">Matches in a single day</span></div>
+        <div class="stat"><b data-count="8">8</b><span lang="ms">Jawatankuasa &amp; ketua hakim</span><span lang="en">Committee &amp; head judge</span></div>
+      </div>
+      <p class="angka-end serif rv"><span lang="ms">…dan <em>satu</em> keluarga.</span><span lang="en">…and <em>one</em> family.</span></p>
     </div>
   </section>
 
   <!-- ═════════ CHAMPIONS ═════════ -->
   <section class="sec juara" id="juara" aria-labelledby="juaraH">
     <div class="wrap">
-      <p class="kicker rv"><b>03</b> Hall of Fame</p>
-      <h2 class="h2 rv" id="juaraH">Juara <span class="serif y">kami.</span></h2>
-      <p class="lede rv">Three editions of the Pemberani Badminton Tournament. Every podium, remembered.</p>
+      <p class="kicker rv"><b>04</b> <span lang="ms">Barisan juara</span><span lang="en">Hall of Fame</span></p>
+      <h2 class="h2 rv" id="juaraH"><span lang="ms">Juara <span class="serif y">kami.</span></span><span lang="en">Our <span class="serif y">champions.</span></span></h2>
+      <p class="lede rv"><span lang="ms">Tiga edisi Kejohanan Badminton Pemberani. Setiap podium, dikenang.</span><span lang="en">Three editions of the Pemberani Badminton Tournament. Every podium, remembered.</span></p>
 
       <div class="eds">
         <article class="ed rv">
-          <div class="ed-bg"><img src="assets/club/sm/podium.jpg" alt="" loading="lazy"></div>
+          <figure class="ed-ph"><img src="assets/club/sm/podium.jpg" alt="" loading="lazy"><p class="ed-no">3.0</p></figure>
           <div class="ed-in">
-            <p class="ed-no">3.0</p>
-            <p class="ed-k">05.12.2026 · Juara</p>
+            <p class="ed-k">05.12.2026 · <span lang="ms">Juara</span><span lang="en">Champions</span></p>
             <h3>Rosli &amp; Am</h3>
             <ul>
               <li><b class="m s">2</b>Syahir &amp; Samad</li>
               <li><b class="m b">3</b>Fauzie Gigi &amp; Jai</li>
             </ul>
-            <a href="edition3/">Arkib Edition 3.0 <span aria-hidden="true">→</span></a>
+            <a href="edition3/"><span lang="ms">Arkib Edisi 3.0</span><span lang="en">Edition 3.0 archive</span> <span class="arr" aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="ed rv" style="--d:.1s">
-          <div class="ed-bg"><img src="assets/e3/champions-e2.jpg" alt="" loading="lazy"></div>
+          <figure class="ed-ph" style="--pos: 50% 66%"><img src="assets/e3/champions-e2.jpg" alt="" loading="lazy"><p class="ed-no">2.0</p></figure>
           <div class="ed-in">
-            <p class="ed-no">2.0</p>
-            <p class="ed-k">26.09.2026 · Juara</p>
+            <p class="ed-k">26.09.2026 · <span lang="ms">Juara</span><span lang="en">Champions</span></p>
             <h3>Muizz &amp; Daus</h3>
             <ul>
               <li><b class="m s">2</b>Soul &amp; Aizat</li>
               <li><b class="m b">3</b>Paul &amp; Jai</li>
             </ul>
-            <a href="edition2/">Arkib Edition 2.0 <span aria-hidden="true">→</span></a>
+            <a href="edition2/"><span lang="ms">Arkib Edisi 2.0</span><span lang="en">Edition 2.0 archive</span> <span class="arr" aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="ed rv" style="--d:.2s">
-          <div class="ed-bg"><img src="assets/e3/champions-e1.jpg" alt="" loading="lazy"></div>
+          <figure class="ed-ph" style="--pos: 50% 80%"><img src="assets/e3/champions-e1.jpg" alt="" loading="lazy"><p class="ed-no">1.0</p></figure>
           <div class="ed-in">
-            <p class="ed-no">1.0</p>
-            <p class="ed-k">The first · Juara</p>
+            <p class="ed-k"><span lang="ms">Yang pertama · Juara</span><span lang="en">The first · Champions</span></p>
             <h3>Rasheed &amp; Jai</h3>
             <ul>
               <li><b class="m s">2</b>Herman &amp; Syahir</li>
               <li><b class="m b">3</b>Aizat &amp; Awie</li>
             </ul>
-            <a href="edition1/">Arkib Edition 1.0 <span aria-hidden="true">→</span></a>
+            <a href="edition1/"><span lang="ms">Arkib Edisi 1.0</span><span lang="en">Edition 1.0 archive</span> <span class="arr" aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
-      <p class="next rv"><span>4.0</span> Edisi seterusnya: nama anda di sini?</p>
+      <p class="next rv"><span class="nx">4.0</span> <span lang="ms">Edisi seterusnya: nama anda di sini?</span><span lang="en">Next edition: your name here?</span></p>
     </div>
   </section>
 
   <!-- ═════════ GALLERY ═════════ -->
   <section class="sec galeri" id="galeri" aria-labelledby="galH">
     <div class="wrap">
-      <p class="kicker rv"><b>04</b> Galeri</p>
-      <h2 class="h2 rv" id="galH">Momen <span class="serif y">kami.</span></h2>
+      <p class="kicker rv"><b>05</b> <span lang="ms">Galeri</span><span lang="en">Gallery</span></p>
+      <h2 class="h2 rv" id="galH"><span lang="ms">Momen <span class="serif y">kami.</span></span><span lang="en">Our <span class="serif y">moments.</span></span></h2>
     </div>
     <div class="reel" id="reelA"></div>
     <div class="reel rev" id="reelB"></div>
-    <div class="wrap"><button class="btn rv" id="openAll" type="button">Lihat semua gambar <span aria-hidden="true">→</span></button></div>
+    <div class="wrap"><button class="btn rv" id="openAll" type="button"><span lang="ms">Lihat semua gambar</span><span lang="en">View all photos</span> <span aria-hidden="true">→</span></button></div>
   </section>
 
   <!-- ═════════ FAMILY ═════════ -->
   <section class="sec keluarga" id="keluarga" aria-labelledby="famH">
     <div class="wrap">
-      <p class="kicker rv"><b>05</b> Keluarga</p>
-      <h2 class="h2 rv" id="famH">Satu minat.<br><span class="serif y">Satu keluarga.</span></h2>
+      <p class="kicker rv"><b>06</b> <span lang="ms">Keluarga</span><span lang="en">Family</span></p>
+      <h2 class="h2 rv" id="famH"><span lang="ms">Satu minat.<br><span class="serif y">Satu keluarga.</span></span><span lang="en">One passion.<br><span class="serif y">One family.</span></span></h2>
     </div>
     <div class="roll" aria-label="Players"><div class="roll-track" id="rollPlayers"></div></div>
     <div class="roll rev" aria-label="Crew"><div class="roll-track" id="rollCrew"></div></div>
@@ -210,8 +234,8 @@
   <!-- ═════════ FINALE ═════════ -->
   <section class="finale">
     <img class="fin-crest" src="assets/e3/crest-480.webp" alt="" loading="lazy" width="480" height="669">
-    <h2 class="fin-t rv"><span>Jumpa di</span><span class="y">gelanggang.</span></h2>
-    <p class="fin-s rv serif">See you on court. Stay brave.</p>
+    <h2 class="fin-t rv"><span lang="ms"><span>Jumpa di</span><span class="y">gelanggang.</span></span><span lang="en"><span>See you</span><span class="y">on court.</span></span></h2>
+    <p class="fin-s rv serif"><span lang="ms">Sentiasa berani.</span><span lang="en">Stay brave.</span></p>
   </section>
 </main>
 
@@ -219,8 +243,9 @@
   <div class="wrap foot-in">
     <div class="foot-brand"><img src="assets/icon.png" alt="" width="28" height="28"><span>Pemberani Badminton Club</span></div>
     <nav aria-label="Archives">
-      <span>Arkib</span>
-      <a href="edition3/">Edition 3.0</a><a href="edition2/">Edition 2.0</a><a href="edition1/">Edition 1.0</a><a href="live/">Keputusan 3.0</a>
+      <span class="fk"><span lang="ms">Arkib</span><span lang="en">Archives</span></span>
+      <a href="edition3/">Edition 3.0</a><a href="edition2/">Edition 2.0</a><a href="edition1/">Edition 1.0</a>
+      <a href="live/"><span lang="ms">Keputusan 3.0</span><span lang="en">3.0 results</span></a>
     </nav>
     <p>© 2026 Pemberani Badminton Club</p>
   </div>
