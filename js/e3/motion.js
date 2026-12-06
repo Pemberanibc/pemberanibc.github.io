@@ -240,8 +240,9 @@ export function wireCountdown(el, iso, endIso) {
         : `<span><b>${t('ft').toUpperCase()}</b><i>${t('seeYou')}</i></span>`;
       return;
     }
-    let t = Math.floor((target - now) / 1000);
-    const v = { d: Math.floor(t / 86400), h: Math.floor(t % 86400 / 3600), m: Math.floor(t % 3600 / 60), s: t % 60 };
+    // (named secs, not t: a local t would shadow the translation function used above)
+    const secs = Math.floor((target - now) / 1000);
+    const v = { d: Math.floor(secs / 86400), h: Math.floor(secs % 86400 / 3600), m: Math.floor(secs % 3600 / 60), s: secs % 60 };
     for (const k in v) {
       const s = String(v[k]).padStart(2, '0');
       if (cells[k].textContent !== s) {

@@ -5,7 +5,7 @@ import {
 } from './motion.js';
 import { mountLive } from './live.js';
 import { wireLang, t } from './i18n.js';
-import { TOURNAMENT, POTS, PHOTOS, GALLERY_COUNT, GROUPS, DRAW_CONFIRMED } from '../config.js';
+import { TOURNAMENT, POTS, PHOTOS, GALLERY_COUNT, GROUPS, DRAW_CONFIRMED, sitePath } from '../config.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -67,7 +67,7 @@ const onScrollExtra = () => {
 function usePhotos() {
   $$('img[data-photo]').forEach(img => {
     if (!PHOTOS.includes(img.dataset.photo)) return;
-    img.src = `assets/e3/${img.dataset.photo}.jpg`;
+    img.src = sitePath(`assets/e3/${img.dataset.photo}.jpg`);
     img.closest('.photo')?.classList.remove('missing');
   });
 }
@@ -80,7 +80,7 @@ const GALLERY_MS = 4000;
 async function buildGallery() {
   const show = $('#gShow'), track = $('#gTrack');
   if (!show || !track) return;
-  const src = n => `assets/e3/gallery-${String(n).padStart(2, '0')}.jpg`;
+  const src = n => sitePath(`assets/e3/gallery-${String(n).padStart(2, '0')}.jpg`);
   const exists = s => new Promise(ok => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = s; });
   // absolute URL: a CSS variable is resolved against the stylesheet's folder, not the page
   const slide = (s, i) => `<figure class="gs-slide" style="--bg:url('${new URL(s, document.baseURI).href}')" aria-roledescription="slide">
