@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>E-Certificate · Pemberani 3.0</title>
+  <meta name="description" content="Download your Pemberani Badminton Tournament Edition 3.0 e-certificate.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:title" content="Pemberani 3.0 · Get your E-Certificate">
+  <meta property="og:description" content="Type your name, pick your pair, download your Edition 3.0 certificate.">
+  <meta property="og:image" content="https://pemberanibc.github.io/cert/assets/og.jpg">
+  <meta property="og:url" content="https://pemberanibc.github.io/cert/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="preload" as="image" href="assets/bg/participation.jpg">
+  <style>
+    @font-face { font-family: 'Great Vibes'; src: url(assets/fonts/greatvibes.woff2) format('woff2'); font-display: block; }
+    @font-face { font-family: Anton; src: url(assets/fonts/anton-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+    @font-face { font-family: BC; src: url(assets/fonts/barlow-condensed-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: BC; src: url(assets/fonts/barlow-condensed-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: block; }
+    @font-face { font-family: BC; src: url(assets/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+    :root {
+      --black: #050505; --char: #111; --char-2: #191919; --line: #262626; --line-2: #3a3a3a;
+      --y: #FFC61A; --y-hi: #FFE45C; --gold: #C8A24A; --white: #fff; --silver: #BFC3C9; --dim: #7d8187;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--white); font: 500 17px/1.5 BC, 'Arial Narrow', Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(255, 198, 26, .13), transparent 60%), var(--black);
+      -webkit-font-smoothing: antialiased; overflow-x: clip;
+    }
+    a { color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
+    ::selection { background: var(--y); color: var(--black); }
+    :focus-visible { outline: 2px solid var(--y); outline-offset: 3px; }
+
+    .nav { position: sticky; top: 0; z-index: 5; background: rgba(5, 5, 5, .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav .in { max-width: 1180px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 400 20px/1 Anton, Impact, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+    .brand img { width: 30px; height: 30px; }
+    .brand em { font-style: normal; color: var(--y); }
+    .back { margin-left: auto; font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--silver); text-decoration: none; }
+    .back:hover { color: var(--y); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: clamp(36px, 6vw, 72px) 16px 64px; }
+    .head { text-align: center; }
+    .head img { width: 92px; height: auto; margin: 0 auto 16px; display: block; filter: drop-shadow(0 14px 34px rgba(255, 198, 26, .35)); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--silver); }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 28px; height: 2px; background: var(--y); }
+    h1 { margin: 12px 0 0; font: 400 clamp(46px, 9vw, 96px)/.9 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+    h1 span { background: linear-gradient(180deg, var(--y-hi), var(--y) 55%, #C98A00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { color: var(--silver); font-size: clamp(17px, 2.2vw, 20px); margin: 14px auto 0; max-width: 34em; }
+
+    .grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; margin-top: 40px; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .preview { order: -1; } }
+    .card { background: linear-gradient(180deg, var(--char-2), var(--char)); border: 1px solid var(--line); border-radius: 18px; }
+
+    .form { padding: 24px; }
+    .field { display: block; margin-bottom: 20px; }
+    .field > span { display: block; font-weight: 700; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--silver); margin-bottom: 8px; }
+    .field input, .field select {
+      width: 100%; height: 54px; padding: 0 16px; border-radius: 12px; background: #0b0b0b; border: 1px solid var(--line-2);
+      font-size: 19px; font-weight: 600; letter-spacing: .02em; -webkit-appearance: none; appearance: none;
+    }
+    .field select { padding-right: 42px; background-image: linear-gradient(45deg, transparent 50%, var(--y) 50%), linear-gradient(135deg, var(--y) 50%, transparent 50%); background-position: right 22px center, right 16px center; background-size: 6px 6px; background-repeat: no-repeat; }
+    .field select option, .field select optgroup { background: #111; color: #fff; }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--y); box-shadow: 0 0 0 3px rgba(255, 198, 26, .18); }
+    .field small { display: block; font-size: 14px; color: var(--dim); margin-top: 8px; }
+
+    .award { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: #0b0b0b; border: 1px solid var(--line); margin-bottom: 20px; transition: border-color .3s; }
+    .award i { width: 40px; height: 40px; border-radius: 50%; flex: none; background: var(--c, #2a2a2a); box-shadow: inset 0 -4px 8px rgba(0, 0, 0, .3), 0 0 0 3px rgba(255, 255, 255, .04); display: grid; place-items: center; font: 400 17px/1 Anton, sans-serif; font-style: normal; color: #1a1200; }
+    .award b { display: block; font-size: 17px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .award small { display: block; font-size: 15px; color: var(--silver); line-height: 1.3; }
+    .award.win { border-color: var(--gold); }
+
+    .actions { display: grid; gap: 10px; }
+    .btn {
+      height: 54px; border-radius: 12px; border: 1px solid var(--line-2); background: transparent; cursor: pointer;
+      font-weight: 700; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; transition: transform .2s var(--ease), background .2s, border-color .2s;
+    }
+    .btn:hover { border-color: var(--y); }
+    .btn:active { transform: scale(.98); }
+    .btn.primary { background: var(--y); color: var(--black); border-color: var(--y); }
+    .btn.primary:hover { background: var(--y-hi); }
+    .btn[disabled] { opacity: .3; pointer-events: none; }
+    .hide { display: none !important; }
+    .privacy { font-size: 14px; color: var(--dim); margin: 16px 0 0; line-height: 1.4; }
+
+    .preview { padding: 12px; position: relative; }
+    .preview canvas { display: block; width: 100%; height: auto; border-radius: 8px; background: #0b0b0b; aspect-ratio: 3508 / 2480; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+    .preview .hint { position: absolute; top: 22px; left: 22px; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; background: rgba(0, 0, 0, .7); color: var(--silver); padding: 5px 10px; border-radius: 99px; }
+    .busy { position: absolute; inset: 12px; display: none; place-items: center; background: rgba(0, 0, 0, .5); border-radius: 8px; color: var(--silver); font-size: 16px; letter-spacing: .1em; text-transform: uppercase; }
+    .busy.on { display: grid; }
+
+    .foot { text-align: center; color: var(--dim); font-size: 14px; letter-spacing: .08em; margin-top: 32px; }
+    .foot a { color: var(--silver); }
+    .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--y); color: var(--black); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; padding: 12px 18px; border-radius: 99px; transition: .3s var(--ease); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="in">
+    <a class="brand" href="../"><img src="../assets/icon.png" alt="">Pemberani <em>3.0</em></a>
+    <a class="back" href="../">← Back to site</a>
+  </div>
+</header>
+
+<main>
+  <div class="head">
+    <img src="../assets/e3/crest-240.webp" alt="Pemberani Badminton Club crest" width="92" height="92">
+    <span class="eyebrow">Edition 3.0 · 05.12.2026</span>
+    <h1>Your <span>E-Certificate</span></h1>
+    <p class="lede">Type your full name, pick your pair, and download it instantly. Thank you for making Edition 3.0 what it was.</p>
+  </div>
+
+  <div class="grid">
+    <form class="card form" id="certForm" autocomplete="off" onsubmit="return false">
+      <label class="field">
+        <span>Full name</span>
+        <input id="name" type="text" maxlength="60" placeholder="e.g. Mohd Fareez Izhwan bin Suhaili" autocapitalize="words" spellcheck="false">
+        <small>Spell it exactly as you want it printed.</small>
+      </label>
+      <label class="field">
+        <span>Your pair</span>
+        <select id="pair"></select>
+      </label>
+
+      <div class="award" id="award"><i></i><div><b>Choose your pair</b><small>We'll pick the right certificate for you.</small></div></div>
+
+      <div class="actions">
+        <button class="btn primary" id="pdfBtn" type="button" disabled>Download PDF</button>
+        <button class="btn" id="imgBtn" type="button" disabled>Save as image</button>
+        <button class="btn hide" id="shareBtn" type="button" disabled>Share…</button>
+      </div>
+      <p class="privacy">Your certificate is made on this device. The committee sees your name and pair when you download, so we know who has theirs.</p>
+    </form>
+
+    <div class="card preview">
+      <canvas id="cert" width="3508" height="2480" aria-label="Certificate preview"></canvas>
+      <span class="hint">Preview</span>
+      <div class="busy" id="busy">Preparing…</div>
+    </div>
+  </div>
+
+  <p class="foot">Pemberani Badminton Club · Tournament Edition 3.0 · 5 December 2026 · Andalas Sports Complex · <a href="../">Tournament site</a></p>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="js/vendor/jspdf.umd.min.js"></script>
+<script type="module" src="js/cert.js"></script>
+</body>
+</html>
