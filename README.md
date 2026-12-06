@@ -19,7 +19,7 @@ Both Edition 3.0 pages have an **EN / BM** switch at the top. The choice is reme
 | [`/edition2/`](https://pemberanibc.github.io/edition2/) | Edition 2.0 site, kept as an archive |
 | [`/edition1/`](https://pemberanibc.github.io/edition1/) | Edition 1.0, the first tournament site, kept as a read-only archive |
 
-Old links (`live.html`, `score.html`, `cert.html`) still work: `404.html` sends them to the new address.
+Old links (`live.html`, `score.html`, `cert.html`) still work: `404.html` sends them to the new address (`cert.html` → `/cert/`).
 
 ## Files
 
@@ -31,7 +31,9 @@ score/                  scorer console (sign-in)
 draw/                   live group draw (own README)
 edition2/               Edition 2.0 archive: its own pages, code, styles and assets
 edition1/               Edition 1.0 archive: one page, reads the saved results, never writes
-edition2/cert.html      "e-certificates are closed" notice (old cert.html links land here)
+edition2/cert.html      "Edition 2.0 certificates are closed" notice, links to /cert/
+cert/                   Edition 3.0 e-certificate generator (page, script, backgrounds, fonts, jsPDF)
+tools/cert/             design + build script for the certificate backgrounds (not part of the live site)
 
 css/e3.css              Edition 3.0 styling
 css/score.css           scorer console styling
@@ -131,16 +133,20 @@ If Firebase can't be reached, the pages fall back to demo mode and show a yellow
 
 ## E-certificates
 
-Closed until after Edition 3.0. `edition2/cert.html` (and the old `cert.html` link) shows a notice saying Edition 3.0
-certificates open after the tournament. The Edition 2.0 generator (page, script, PDF library, certificate backgrounds,
-script font) is in the git history: restore it with
+[`/cert/`](https://pemberanibc.github.io/cert/) is the Edition 3.0 generator. Players type their name, pick their pair
+and download a PDF (A4 landscape) or an image; everything is drawn in the browser.
 
-```bash
-git checkout 1b1eb86 -- edition2/cert.html edition2/js/cert.js edition2/js/vendor edition2/assets/cert edition2/assets/fonts
-```
-
-and use it as the starting point for the Edition 3.0 certificates (new backgrounds, pairs and kinds), then reopen
-writes to `certLog` in the Firebase rules (see `firebase/README.md`).
+- **Which certificate.** `AWARDS` at the top of `cert/js/cert.js` maps the podium pairs to `champions`, `runners-up`
+  and `third`; every other pair gets `participation`. Pairs come from `GROUPS` in `js/config.js`.
+- **Backgrounds.** `cert/assets/bg/{participation,champions,runners-up,third}.jpg` (3508 × 2480, 300 dpi) are rendered
+  from `tools/cert/template.html`. To change the wording, signatory or design, edit the template and run
+  `node tools/cert/build.cjs` (needs Playwright with Chromium, and ffmpeg). The name and pair are drawn on top by
+  `cert/js/cert.js`; their positions (`NAME`, `PAIR`) must match the template.
+- **Who downloaded.** Each download adds `{ name, pair, kind, format, at }` to `certLog3` in Firebase (`CERT_LOG` in
+  `js/config.js`). Admins see it live at the top of the scorer console (`/score/`), grouped by pair, and can download
+  it as CSV. The rules must allow it: publish `firebase/database.rules.json` (see `firebase/README.md`).
+  Edition 2.0 entries stay in `certLog`, which is closed.
+- **Try it without Firebase.** `/cert/?demo` logs to the browser instead, and `/score/?demo` shows that log.
 
 ## Security
 

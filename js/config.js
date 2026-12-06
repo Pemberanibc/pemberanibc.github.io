@@ -24,6 +24,9 @@ export const courtName = n => `Court ${COURT_LABEL[n] ?? n}`;
 // Firebase path everything for this edition is stored under.
 export const DB_ROOT = 'pt3';
 
+// Where e-certificate downloads are logged (Edition 2.0 used certLog, with the same pair ids).
+export const CERT_LOG = 'certLog3';
+
 // Address of a file in this site, from any page (the home page sits at the root, the Match Centre in live/).
 export const sitePath = p => new URL('../' + p, import.meta.url).href;
 
@@ -50,7 +53,7 @@ export const POTS = {
     { name: 'Awie', titles: [[3, '1.0']] },
   ],
   B: [
-    'Fareez', 'Azlan', 'Nizam', 'Fauzie Gigi', 'Abdel', 'Nataman', 'Pok', 'Charlie',
+    'Fareez', 'Azlan', 'Nizam', 'Fauzie Gigi', 'Abdel', 'Am', 'Pok', 'Charlie',
     'Syaqir', 'Abg Mie', 'Poknik', 'Raub', 'Abg Fizan', 'Samad', 'Rosli',
   ].map(name => ({ name, titles: [] })),
 };
@@ -68,7 +71,7 @@ export const GROUPS = [
       { id: 'g1p1', name: 'Muizz & Fareez', players: ['Muizz', 'Fareez'] },
       { id: 'g1p2', name: 'Aizat & Abg Mie', players: ['Aizat', 'Abg Mie'] },
       { id: 'g1p3', name: 'Charlie & Azlan', players: ['Charlie', 'Azlan'] },
-      { id: 'g1p4', name: 'Rosli & Nataman', players: ['Rosli', 'Nataman'] },
+      { id: 'g1p4', name: 'Rosli & Am', players: ['Rosli', 'Am'] },
       { id: 'g1p5', name: 'Soul & Syaqir', players: ['Soul', 'Syaqir'] },
       { id: 'g1p6', name: 'Fauzie Gigi & Jai', players: ['Fauzie Gigi', 'Jai'] },
     ],

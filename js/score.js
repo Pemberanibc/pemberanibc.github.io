@@ -285,10 +285,23 @@ function watchCertLog(on) {
   certUnsub = store.onCertLog(renderCertLog) || (() => {});
 }
 
+let certEntries = [];
+$('#certCsv').onclick = () => {
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = [['Time', 'Name', 'Pair', 'Certificate', 'Format'], ...certEntries.map(e =>
+    [e.at ? new Date(e.at).toLocaleString('en-GB') : '', e.name, pairName(e.pair) || e.pair, e.kind, e.format])];
+  const url = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' }));
+  Object.assign(document.createElement('a'), { href: url, download: 'pemberani-3.0-certificates.csv' }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+};
+
 function renderCertLog(log) {
   const box = $('#certLog');
-  if (log === null) { box.textContent = 'No access. Is this account in /admins, and are the latest rules published?'; return; }
-  const entries = Object.values(log || {});
+  certEntries = [];
+  $('#certCsv').disabled = true;
+  if (log === null) { box.textContent = 'No access. Is this account in /admins, and are the latest rules (with certLog3) published?'; return; }
+  const entries = certEntries = Object.values(log || {}).sort((a, b) => (a.at || 0) - (b.at || 0));
+  $('#certCsv').disabled = !entries.length;
   // One row per person per pair; keep their latest time and every format used.
   const people = {};
   for (const e of entries) {

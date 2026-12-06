@@ -9,7 +9,7 @@
 <script>
   // Pages that moved. Old links shared in WhatsApp keep working.
   (function () {
-    var moved = { '/live.html': '/live/', '/score.html': '/score/', '/cert.html': '/edition2/cert.html' };
+    var moved = { '/live.html': '/live/', '/score.html': '/score/', '/cert.html': '/cert/' };
     var to = moved[location.pathname.replace(/\/+$/, '')];
     if (to) location.replace(to + location.search + location.hash);
   })();

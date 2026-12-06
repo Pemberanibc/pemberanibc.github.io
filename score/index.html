@@ -19,7 +19,6 @@
       --font:'Archivo', 'Helvetica Neue', Arial, sans-serif; }
     .bar h1, .panel h2 { font-family:'Anton', Impact, sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.02em; }
     .btn-primary { background:var(--gold) !important; color:#050505 !important; }
-    details.admin .admin-body > div:last-child { display:none; } /* E2 certificate log not used in 3.0 */
   </style>
   <style>
     body { min-height: 100svh; display: flex; flex-direction: column; -webkit-user-select: none; user-select: none; }
@@ -124,6 +123,17 @@
 
   <!-- Console -->
   <div class="hide" id="console" style="display:flex; flex-direction:column; gap:16px; flex:1">
+    <details class="card admin" open>
+      <summary>E-certificates · who downloaded</summary>
+      <div class="admin-body">
+        <div>
+          <p class="muted" style="font-size:14px;margin:0 0 10px">Everyone who has downloaded an Edition 3.0 e-certificate from <a href="../cert/" style="color:inherit;text-decoration:underline">/cert/</a>, grouped by pair. Updates live.</p>
+          <div id="certLog" class="muted" style="font-size:14px">Loading…</div>
+          <button class="btn btn-ghost btn-sm" id="certCsv" type="button" style="margin-top:12px" disabled>Download list (CSV)</button>
+        </div>
+      </div>
+    </details>
+
     <div class="seg" role="tablist" id="courtTabs">
       <span class="thumb"></span>
       <button role="tab" data-court="1" aria-selected="true">Court C4 · Group A</button>
@@ -146,11 +156,6 @@
             <select class="select" id="resetSel" style="margin:0; height:44px; font-size:15px"></select>
             <button class="btn btn-sm danger" id="resetBtn" style="height:44px">Reset</button>
           </div>
-        </div>
-        <div>
-          <h4>E-certificates</h4>
-          <p class="muted" style="font-size:14px;margin:4px 0 10px">Who has generated an Edition 2.0 e-certificate, grouped by pair.</p>
-          <div id="certLog" class="muted" style="font-size:14px">Loading…</div>
         </div>
       </div>
     </details>

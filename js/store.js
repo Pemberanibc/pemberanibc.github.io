@@ -6,11 +6,11 @@
 //                          serve: 'a'|'b', startedAt, endedAt, winner }
 //   ko/{fixtureId}:      { a?: pairId, b?: pairId }   (manual overrides)
 //
-// Separately, certLog/{pushId}: { name, pair, kind, format, at } records each
-// e-certificate download. Anyone can add an entry; only admins can read.
+// Separately, CERT_LOG/{pushId} (certLog3 for Edition 3.0): { name, pair, kind, format, at }
+// records each e-certificate download. Anyone can add an entry; only admins can read.
 
 import { firebaseConfig } from './firebase-config.js';
-import { DB_ROOT } from './config.js';
+import { DB_ROOT, CERT_LOG } from './config.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2';
 const params = new URLSearchParams(location.search);
@@ -86,10 +86,10 @@ async function createFirebaseStore(withAuth) {
     },
     async resetAll() { await db.set(root, null); },
     async logCert(entry) {
-      await db.push(db.ref(database, 'certLog'), { ...entry, at: db.serverTimestamp() });
+      await db.push(db.ref(database, CERT_LOG), { ...entry, at: db.serverTimestamp() });
     },
     onCertLog(cb) {
-      return db.onValue(db.ref(database, 'certLog'), s => cb(s.val() || {}), () => cb(null));
+      return db.onValue(db.ref(database, CERT_LOG), s => cb(s.val() || {}), () => cb(null));
     },
     auth: {
       onChange(cb) { au.onAuthStateChanged(auth, cb); },

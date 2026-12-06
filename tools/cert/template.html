@@ -1,0 +1,146 @@
+<!doctype html>
+<!-- Edition 3.0 certificate background, A4 landscape at 300 dpi (3508 × 2480).
+     Rendered once per kind by build.cjs: template.html?kind=participation|champions|runners-up|third.
+     The name, pair and certificate number are left blank: cert/js/cert.js draws them in the browser. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../../cert/assets/fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:BC;src:url(../../cert/assets/fonts/barlow-condensed-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:BC;src:url(../../cert/assets/fonts/barlow-condensed-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:BC;src:url(../../cert/assets/fonts/barlow-condensed-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;background:#000}
+#c{position:relative;width:3508px;height:2480px;overflow:hidden;background:#080705;color:#F3EEE2;font-family:BC}
+#c *{box-sizing:border-box}
+.abs{position:absolute}
+.ctr{left:0;right:0;text-align:center}
+svg.full{position:absolute;inset:0}
+.gold{background:linear-gradient(180deg,#FFF6CF 0%,#FFE08A 24%,#FFC61A 46%,#8E6410 53%,#D9A830 62%,#FFE08A 80%,#C8A24A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.metal{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-weight:600;font-size:50px;letter-spacing:15px;color:#E8D49A}
+.title{font-family:Anton;font-size:300px;line-height:1;letter-spacing:56px;padding-left:56px}
+.sub{display:flex;align-items:center;justify-content:center;gap:44px;font-weight:700;font-size:70px;letter-spacing:28px;color:var(--accent)}
+.sub i{display:block;width:260px;height:4px;background:linear-gradient(90deg,transparent,var(--accent))}
+.sub i:last-child{transform:scaleX(-1)}
+.presented{font-weight:500;font-size:46px;letter-spacing:14px;color:#BFC3C9}
+.body{font-weight:500;font-size:60px;line-height:84px;color:#E9E4D8;letter-spacing:1px}
+.body b{font-weight:700;color:#fff;letter-spacing:3px}
+.body em{font-style:normal;font-weight:700;color:var(--accent);letter-spacing:3px}
+.lab{font-weight:700;font-size:32px;letter-spacing:10px;color:var(--accent)}
+.val{font-weight:600;font-size:48px;letter-spacing:4px;color:#F3EEE2;margin-top:2px}
+.sig{text-align:center;color:#F3EEE2}
+.sig .m{font-weight:700;font-size:40px;letter-spacing:8px}
+.sig .a{font-weight:500;font-size:38px;letter-spacing:6px;color:#C9C4B8;margin-top:8px}
+.sig .n{font-weight:700;font-size:42px;letter-spacing:7px;margin-top:20px}
+.sig .r{font-weight:500;font-size:36px;letter-spacing:5px;color:#C9C4B8;line-height:48px}
+</style></head>
+<body><div id="c"></div>
+<script>
+const kind = new URLSearchParams(location.search).get('kind') || 'participation';
+const METAL = {
+  gold:   { stops: ['#FFF6CF', '#FFE08A', '#FFC61A', '#8E6410', '#D9A830', '#FFE08A', '#C8A24A'], accent: '#FFC61A', dark: '#5E3E08', face: ['#3a2a08', '#120d03'] },
+  silver: { stops: ['#FFFFFF', '#F0F1F3', '#C9CDD3', '#6F757D', '#B8BDC4', '#F4F5F7', '#9DA3AA'], accent: '#DADDE2', dark: '#3c4148', face: ['#2a2d31', '#0e0f11'] },
+  bronze: { stops: ['#FFE6CC', '#F4BC86', '#D99A5C', '#7A4318', '#C07A3C', '#F0B47A', '#A8662F'], accent: '#E8A86A', dark: '#4a2a0e', face: ['#2f1d0c', '#110a04'] },
+};
+const K = {
+  participation: { metal: 'gold', of: 'OF PARTICIPATION', seal: ['3.0', 'EDITION'], lead: 'for outstanding participation and sportsmanship in the' },
+  champions: { metal: 'gold', of: 'OF ACHIEVEMENT', seal: ['1ST', 'CHAMPIONS'], lead: 'in recognition of winning the title of <em>CHAMPIONS</em> in the', ribbon: true },
+  'runners-up': { metal: 'silver', of: 'OF ACHIEVEMENT', seal: ['2ND', 'RUNNERS-UP'], lead: 'in recognition of finishing as <em>RUNNERS-UP</em> in the', ribbon: true },
+  third: { metal: 'bronze', of: 'OF ACHIEVEMENT', seal: ['3RD', 'THIRD PLACE'], lead: 'in recognition of finishing in <em>THIRD PLACE</em> in the', ribbon: true },
+}[kind];
+const M = METAL[K.metal], W = 3508, H = 2480, CX = W / 2;
+const c = document.getElementById('c');
+c.style.setProperty('--accent', M.accent);
+c.style.setProperty('--metal', `linear-gradient(180deg,${M.stops.map((s, i) => `${s} ${Math.round(i / (M.stops.length - 1) * 100)}%`).join(',')})`);
+const grad = (id, stops, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map((s, i) => `<stop offset="${i / (stops.length - 1)}" stop-color="${s}"/>`).join('')}</linearGradient>`;
+const GOLD = ['#FFF6CF', '#FFE08A', '#FFC61A', '#8E6410', '#D9A830', '#FFE08A', '#C8A24A'];
+
+// ── background: warm glow, guilloche, crest watermark, sunburst ──
+let s = `<svg class="full" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>
+  <radialGradient id="glow" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#2a1f08"/><stop offset=".55" stop-color="#120e06"/><stop offset="1" stop-color="#060504"/></radialGradient>
+  <radialGradient id="ray" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#FFD878" stop-opacity=".16"/><stop offset="1" stop-color="#FFD878" stop-opacity="0"/></radialGradient>
+  ${grad('g', GOLD)} ${grad('gh', GOLD, 1, 0)} ${grad('m', M.stops)}
+  <linearGradient id="rule" x1="0" x2="1"><stop offset="0" stop-color="${M.accent}" stop-opacity="0"/><stop offset=".5" stop-color="${M.accent}"/><stop offset="1" stop-color="${M.accent}" stop-opacity="0"/></linearGradient>
+</defs><rect width="${W}" height="${H}" fill="url(#glow)"/>`;
+// guilloche: interlaced sine bands across the page, barely there
+for (let k = 0; k < 46; k++) {
+  let d = ''; const y0 = 120 + k * 50;
+  for (let x = 0; x <= W; x += 18) { const y = y0 + 22 * Math.sin(x / 140 + k * 0.7) + 10 * Math.sin(x / 47 + k); d += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1); }
+  s += `<path d="${d}" fill="none" stroke="#C8A24A" stroke-opacity=".045" stroke-width="2"/>`;
+}
+// sunburst behind the crest
+for (let k = 0; k < 36; k++) { const a = -Math.PI / 2 + (k - 17.5) * 0.06, x = CX + Math.cos(a) * 1900, y = 330 + Math.sin(a) * 1900, b = a + 0.022, x2 = CX + Math.cos(b) * 1900, y2 = 330 + Math.sin(b) * 1900;
+  s += `<path d="M${CX} 330 L${x.toFixed(0)} ${y.toFixed(0)} L${x2.toFixed(0)} ${y2.toFixed(0)}Z" fill="#FFD878" fill-opacity="${k % 2 ? 0.018 : 0.03}"/>`; }
+for (let k = 0; k < 28; k++) { const a = Math.PI / 2 + (k - 13.5) * 0.085, x = CX + Math.cos(a) * 2200, y = 330 + Math.sin(a) * 2200, b = a + 0.03, x2 = CX + Math.cos(b) * 2200, y2 = 330 + Math.sin(b) * 2200;
+  s += `<path d="M${CX} 330 L${x.toFixed(0)} ${y.toFixed(0)} L${x2.toFixed(0)} ${y2.toFixed(0)}Z" fill="#FFD878" fill-opacity="${k % 2 ? 0.012 : 0.022}"/>`; }
+s += `<image href="../../assets/crest.png" x="${CX - 640}" y="560" width="1280" height="${1280 * 640 / 459}" opacity=".05"/>`;
+
+// ── frame: outer gold line, inner double line, art-deco corners ──
+s += `<rect x="64" y="64" width="${W - 128}" height="${H - 128}" fill="none" stroke="url(#g)" stroke-width="8"/>
+  <rect x="104" y="104" width="${W - 208}" height="${H - 208}" fill="none" stroke="#C8A24A" stroke-opacity=".55" stroke-width="2.5"/>
+  <rect x="122" y="122" width="${W - 244}" height="${H - 244}" fill="none" stroke="#C8A24A" stroke-opacity=".25" stroke-width="2"/>`;
+const corner = (sx, sy) => { const T = (x, y) => `${sx > 0 ? x : W - x} ${sy > 0 ? y : H - y}`;
+  let p = `<path d="M${T(64, 360)} L${T(64, 64)} L${T(360, 64)}" fill="none" stroke="url(#g)" stroke-width="22"/>`;
+  p += `<path d="M${T(150, 420)} L${T(150, 150)} L${T(420, 150)}" fill="none" stroke="url(#g)" stroke-width="5"/>`;
+  p += `<path d="M${T(186, 300)} L${T(186, 186)} L${T(300, 186)}" fill="none" stroke="url(#g)" stroke-width="3"/>`;
+  p += `<path d="M${T(150, 150)} L${T(232, 232)}" stroke="url(#g)" stroke-width="4"/><rect x="0" y="0" width="0" height="0"/>`;
+  const [dx, dy] = T(232, 232).split(' ').map(Number); p += `<path d="M${dx} ${dy - 22} L${dx + 22} ${dy} L${dx} ${dy + 22} L${dx - 22} ${dy}Z" fill="url(#g)"/>`;
+  return p; };
+s += corner(1, 1) + corner(-1, 1) + corner(1, -1) + corner(-1, -1);
+// the 2026 mark: three gold claw slashes, top left and top right (the jersey's tiger claws)
+const claws = (mx) => { let p = ''; for (let k = 0; k < 3; k++) { const x0 = 330 + k * 56, y0 = 270 + k * 22, f = (x, y) => `${mx ? W - x : x} ${y}`;
+  p += `<path d="M${f(x0, y0)} L${f(x0 + 270 - k * 30, y0 + 330 - k * 38)} L${f(x0 + 250 - k * 30, y0 + 334 - k * 38)} L${f(x0 - 14, y0 + 20)}Z" fill="url(#g)" opacity="${0.75 - k * 0.18}"/>`; } return p; };
+s += claws(false) + claws(true);
+// vertical edition text along both sides
+s += `<text x="0" y="0" transform="translate(92 ${H / 2}) rotate(-90)" text-anchor="middle" font-family="BC" font-weight="700" font-size="26" letter-spacing="14" fill="#C8A24A" fill-opacity=".8">PEMBERANI · EDITION 3.0 · 2026</text>
+  <text x="0" y="0" transform="translate(${W - 92} ${H / 2}) rotate(90)" text-anchor="middle" font-family="BC" font-weight="700" font-size="26" letter-spacing="14" fill="#C8A24A" fill-opacity=".8">LEBIH SENGIT · LEBIH BESAR · LEBIH KOMPETITIF</text>`;
+// name rule
+s += `<rect x="${CX - 980}" y="1402" width="1960" height="4" fill="url(#rule)"/><path d="M${CX} 1390 L${CX + 16} 1404 L${CX} 1418 L${CX - 16} 1404Z" fill="${M.accent}"/>`;
+// signature line
+s += `<rect x="${CX - 300}" y="2110" width="600" height="3" fill="url(#rule)"/>`;
+
+// ── seal ──
+const SX = 2930, SY = 1985, R = 236;
+if (K.ribbon) for (const sd of [-1, 1]) { const x = SX + sd * 70;
+  s += `<path d="M${x - 62} ${SY + 120} L${x + 62} ${SY + 120} L${x + 62 + sd * 40} ${SY + 400} L${x + sd * 40} ${SY + 340} L${x - 62 + sd * 40} ${SY + 400}Z" fill="url(#m)" stroke="${M.dark}" stroke-width="4"/>
+    <path d="M${x - 30} ${SY + 140} L${x - 30 + sd * 34} ${SY + 370}" stroke="${M.dark}" stroke-opacity=".35" stroke-width="5"/>`; }
+let ros = ''; const n = 40; for (let k = 0; k <= n * 2; k++) { const a = k / (n * 2) * Math.PI * 2, r = k % 2 ? R : R - 22; ros += (k ? 'L' : 'M') + (SX + Math.cos(a) * r).toFixed(1) + ' ' + (SY + Math.sin(a) * r).toFixed(1); }
+s += `<defs><radialGradient id="face" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="${M.face[0]}"/><stop offset="1" stop-color="${M.face[1]}"/></radialGradient>
+  <path id="arc" d="M ${SX - 150} ${SY} A 150 150 0 1 1 ${SX + 150} ${SY}"/><path id="arc2" d="M ${SX - 162} ${SY} A 162 162 0 0 0 ${SX + 162} ${SY}"/></defs>
+  <g style="filter:drop-shadow(0 24px 30px rgba(0,0,0,.7))"><path d="${ros}Z" fill="url(#m)" stroke="${M.dark}" stroke-width="3"/></g>
+  <circle cx="${SX}" cy="${SY}" r="196" fill="url(#face)" stroke="url(#m)" stroke-width="10"/>
+  <circle cx="${SX}" cy="${SY}" r="182" fill="none" stroke="${M.accent}" stroke-opacity=".5" stroke-width="2"/>
+  <circle cx="${SX}" cy="${SY}" r="118" fill="none" stroke="${M.accent}" stroke-opacity=".35" stroke-width="2"/>
+  <text font-family="BC" font-weight="700" font-size="30" letter-spacing="9" fill="${M.accent}"><textPath href="#arc" startOffset="50%" text-anchor="middle">PEMBERANI BADMINTON</textPath></text>
+  <text font-family="BC" font-weight="700" font-size="30" letter-spacing="9" fill="${M.accent}"><textPath href="#arc2" startOffset="50%" text-anchor="middle">· 05.12.2026 ·</textPath></text>`;
+s += '</svg>';
+
+// ── text layers ──
+const lines = `${K.lead} <b>PEMBERANI BADMINTON TOURNAMENT EDITION 3.0</b>,<br>held on <em>5TH OF DECEMBER 2026</em> at Andalas Sports Complex.`;
+s += `
+<img class="abs" src="../../assets/crest.png" style="left:${CX - 125}px;top:150px;width:250px;filter:drop-shadow(0 18px 40px rgba(255,198,26,.35))">
+<div class="abs ctr eyebrow" style="top:510px">PEMBERANI BADMINTON TOURNAMENT &nbsp;·&nbsp; EDITION 3.0 &nbsp;·&nbsp; 2026</div>
+<div class="abs ctr" style="top:590px"><span class="title ${K.metal === 'gold' ? 'gold' : 'metal'}" style="filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))">CERTIFICATE</span></div>
+<div class="abs ctr sub" style="top:930px"><i></i>${K.of}<i></i></div>
+<div class="abs ctr presented" style="top:1075px">THIS CERTIFICATE IS PROUDLY PRESENTED TO</div>
+<div class="abs ctr body" style="top:1460px">${lines}</div>
+<div class="abs" style="left:330px;top:1790px">
+  <div class="lab">DATE</div><div class="val">05 DECEMBER 2026</div>
+  <div class="lab" style="margin-top:44px">VENUE</div><div class="val">ANDALAS SPORTS COMPLEX</div>
+  <div class="lab" style="margin-top:44px">PAIR</div>
+</div>
+<div class="abs sig" style="left:${CX - 700}px;width:1400px;top:1770px">
+  <div class="m">“MALAYSIA MADANI”</div><div class="m" style="margin-top:4px">“BERKHIDMAT UNTUK NEGARA”</div>
+  <div class="a">Saya yang menjalankan amanah,</div>
+</div>
+<img class="abs" src="signature.png" style="left:${CX - 165}px;top:1912px;width:330px;opacity:.95">
+<div class="abs sig" style="left:${CX - 700}px;width:1400px;top:2124px">
+  <div class="n" style="margin-top:0">(DR. MOHD FIRDAUS BIN MOHD RAFIEE)</div>
+  <div class="r">Pengerusi,<br>Kelab Rekreasi Anggota Kesihatan Daerah Klang (KRAK),<br>Selangor Darul Ehsan.</div>
+</div>
+<div class="abs" style="left:${SX - 200}px;width:400px;top:${SY - (K.seal[0].length > 3 ? 92 : 100)}px;text-align:center">
+  <div class="${K.metal === 'gold' ? 'gold' : 'metal'}" style="font-family:Anton;font-size:${K.seal[0] === '3.0' ? 140 : 124}px;line-height:1;letter-spacing:4px">${K.seal[0]}</div>
+  <div style="font-weight:700;font-size:30px;letter-spacing:9px;color:${M.accent};margin-top:6px;padding-left:9px">${K.seal[1]}</div>
+</div>`;
+c.innerHTML = s;
+Promise.all([...document.images].map((i) => i.decode().catch(() => {})).concat([document.fonts.ready])).then(() => { document.body.dataset.ready = '1'; });
+</script></body></html>
