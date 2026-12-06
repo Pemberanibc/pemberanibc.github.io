@@ -13,7 +13,7 @@ The Edition 3.0 page and the Match Centre have an **EN / BM** switch at the top.
 
 | Page | Who uses it |
 | --- | --- |
-| [`/`](https://pemberanibc.github.io/) | Everyone: the club homepage (the club, Edition 3.0 recap, Hall of Fame of every edition, photo gallery, roll call of players and crew, links) |
+| [`/`](https://pemberanibc.github.io/) | Everyone: the club homepage in BM or English (switch at the top): the captain's words, values, the club in numbers, champions of every edition, photo gallery, roll call of players and crew, archive links |
 | [`/cert/`](https://pemberanibc.github.io/cert/) | Players and organisers: Edition 3.0 e-certificates |
 | [`/edition3/`](https://pemberanibc.github.io/edition3/) | The Edition 3.0 tournament page, kept as an archive (banner at the top links back to the club site) |
 | [`/live/`](https://pemberanibc.github.io/live/) | The Match Centre (Edition 3.0 results): live courts, latest results, match of the day, fixtures, standings with the qualification race, bracket and pairs. Share this on the day |
@@ -27,7 +27,7 @@ Old links (`live.html`, `score.html`, `cert.html`) still work: `404.html` sends 
 ## Files
 
 ```
-index.html              home page: the club (css/club.css, js/club.js, photos in assets/club/)
+index.html              home page: the club (css/club.css, js/club.js, photos in assets/club/); every text comes as a lang="ms" / lang="en" pair
 edition3/               Edition 3.0 tournament page (archive; uses css/e3.css and js/e3/)
 404.html                "page not found", and redirects for old links
 live/                   Match Centre
