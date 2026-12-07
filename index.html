@@ -6,6 +6,21 @@
   <title>Pemberani Badminton Club</title>
   <!-- pick the saved language before anything paints, so there is no flash of the other one -->
   <script>try { if (localStorage.getItem('pbc-lang') === 'en') document.documentElement.lang = 'en'; } catch (e) {}</script>
+  <!-- opening animation: once per visit, never for reduced motion or a link straight to a section.
+       If the page script never takes over, the curtain lifts by itself. -->
+  <script>
+    (function () {
+      var d = document.documentElement, play = false;
+      try { play = !sessionStorage.getItem('pbc-intro') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      if (!play) return;
+      d.classList.add('intro');
+      setTimeout(function () {
+        if (window.__pbcIntro) return;
+        d.classList.remove('intro');
+        var o = document.getElementById('intro'); if (o) o.remove();
+      }, 4000);
+    })();
+  </script>
   <meta name="description" content="Pemberani Badminton Club. Berbagai latar belakang, satu gelanggang. Many backgrounds, one court.">
   <meta name="theme-color" content="#050505">
   <meta property="og:title" content="Pemberani Badminton Club">
@@ -20,9 +35,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/club/group.jpg">
+  <link rel="preload" as="image" href="assets/e3/crest-480.webp">
   <link rel="stylesheet" href="css/club.css">
 </head>
 <body>
+
+<!-- ── OPENING: the net draws, the crest arrives, the court opens ── -->
+<div class="intro-ov" id="intro" aria-hidden="true">
+  <div class="io-half io-top"></div>
+  <div class="io-half io-bot"></div>
+  <div class="io-net"></div>
+  <svg class="io-ring" viewBox="0 0 200 200"><circle class="r1" cx="100" cy="100" r="96"/><circle class="r2" cx="100" cy="100" r="88"/></svg>
+  <div class="io-mark" id="ioMark"><img src="assets/e3/crest-480.webp" alt="" width="480" height="669"><i class="io-shine"></i></div>
+  <p class="io-name">Pemberani <span>Badminton Club</span></p>
+</div>
 
 <!-- Every piece of copy comes as a pair: lang="ms" and lang="en". The stylesheet shows the one matching <html lang>. -->
 

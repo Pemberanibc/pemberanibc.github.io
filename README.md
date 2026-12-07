@@ -27,7 +27,7 @@ Old links (`live.html`, `score.html`, `cert.html`) still work: `404.html` sends 
 ## Files
 
 ```
-index.html              home page: the club (css/club.css, js/club.js, photos in assets/club/); every text comes as a lang="ms" / lang="en" pair
+index.html              home page: the club (css/club.css, js/club.js, photos in assets/club/); every text comes as a lang="ms" / lang="en" pair; opens with a short crest animation once per visit (skipped for reduced motion and #section links)
 edition3/               Edition 3.0 tournament page (archive; uses css/e3.css and js/e3/)
 404.html                "page not found", and redirects for old links
 live/                   Match Centre
