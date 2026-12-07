@@ -12,6 +12,34 @@ const lang = () => (root.lang === 'en' ? 'en' : 'ms');
 // a BM/EN pair as markup; the stylesheet shows the one for the current language
 const pair = (ms, en) => `<span lang="ms">${esc(ms)}</span><span lang="en">${esc(en)}</span>`;
 
+// ── opening: hold the crest on the net, then open the court and fly the crest to the nav ──
+(function intro() {
+  const ov = $('#intro');
+  if (!ov) return;
+  if (!root.classList.contains('intro')) { ov.remove(); return; }
+  window.__pbcIntro = true; // tells the failsafe in <head> the script is in charge
+  try { sessionStorage.setItem('pbc-intro', '1'); } catch { /* fine: it may play again next visit */ }
+  const mark = $('#ioMark');
+  let gone = false;
+  const go = () => {
+    if (gone) return;
+    gone = true;
+    const a = mark.getBoundingClientRect(), b = $('.brand img').getBoundingClientRect();
+    root.classList.add('io-fly');
+    root.classList.remove('intro'); // the hero starts its own entrance as the court opens
+    ov.classList.add('go');
+    if (b.width && a.width) mark.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width})`;
+    else mark.style.opacity = '0';
+    setTimeout(() => { root.classList.remove('io-fly'); ov.remove(); }, 1050);
+  };
+  // time the opening from when the CSS animations actually began (slow phones start them later)
+  const began = $('.io-net', ov).getAnimations?.()[0]?.startTime;
+  const now = document.timeline?.currentTime ?? performance.now();
+  const t = setTimeout(go, Math.max(400, (typeof began === 'number' ? began : now) + 2900 - now));
+  ov.addEventListener('click', () => { clearTimeout(t); go(); });
+  addEventListener('keydown', () => { clearTimeout(t); go(); }, { once: true });
+})();
+
 // ── hero title: one span per letter, each rises in turn ──
 $$('[data-split]').forEach(el => {
   el.innerHTML = [...el.textContent].map((c, i) => `<span class="ch" style="--i:${i}" aria-hidden="true">${esc(c)}</span>`).join('');
